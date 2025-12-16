@@ -7,6 +7,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
 import { Check, CalendarDays, Clock, DollarSign } from "lucide-react";
+import PaymentForm from "./PaymentForm";
 
 const timeSlots = [
   "9:00 AM", "11:00 AM", "1:00 PM", "3:00 PM", "5:00 PM"
@@ -69,7 +70,8 @@ export default function BookingForm({
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [step, setStep] = useState<"select" | "confirm" | "success">("select");
+  const [step, setStep] = useState<"select" | "payment" | "success">("select");
+  const [appointmentId, setAppointmentId] = useState<string | null>(null);
 
   const isSlotBooked = (time: string) => {
     if (!selectedDate) return false;
@@ -102,19 +104,43 @@ export default function BookingForm({
     return Math.ceil(calculateTotal() * 0.25);
   };
 
-  const handleConfirm = () => {
+  const handleProceedToPayment = async () => {
     if (selectedDate && selectedTime && name && phone && selectedServices.length > 0) {
-      onBookingComplete?.({ 
-        name, 
-        phone, 
-        date: selectedDate, 
-        time: selectedTime,
-        services: selectedServices,
-        total: calculateTotal(),
-        deposit: calculateDeposit()
-      });
-      setStep("success");
+      try {
+        const res = await fetch("/api/appointments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name,
+            phone,
+            date: selectedDate.toISOString().split('T')[0],
+            time: selectedTime,
+            services: selectedServices,
+            total: calculateTotal(),
+            deposit: calculateDeposit(),
+            depositPaid: false,
+          }),
+        });
+        const appointment = await res.json();
+        setAppointmentId(appointment.id);
+        setStep("payment");
+      } catch (error) {
+        console.error("Failed to create appointment", error);
+      }
     }
+  };
+
+  const handlePaymentSuccess = () => {
+    onBookingComplete?.({ 
+      name, 
+      phone, 
+      date: selectedDate!, 
+      time: selectedTime,
+      services: selectedServices,
+      total: calculateTotal(),
+      deposit: calculateDeposit()
+    });
+    setStep("success");
   };
 
   const handleReset = () => {
@@ -134,41 +160,66 @@ export default function BookingForm({
     return acc;
   }, {} as Record<string, Service[]>);
 
+  if (step === "payment" && appointmentId) {
+    return (
+      <section id="booking" className="py-16 px-6">
+        <div className="max-w-md mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="font-serif text-3xl font-semibold text-foreground mb-2">
+              Complete Your Booking
+            </h2>
+            <p className="text-muted-foreground">
+              Pay your 25% deposit to confirm your appointment
+            </p>
+          </div>
+          <PaymentForm
+            amount={calculateDeposit()}
+            appointmentId={appointmentId}
+            onSuccess={handlePaymentSuccess}
+            onCancel={() => setStep("select")}
+          />
+        </div>
+      </section>
+    );
+  }
+
   if (step === "success") {
     return (
-      <Card className="max-w-md mx-auto">
-        <CardContent className="pt-8 pb-8 text-center">
-          <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-            <Check className="w-8 h-8 text-primary" />
-          </div>
-          <h3 className="font-serif text-2xl font-semibold mb-2">Booking Confirmed!</h3>
-          <p className="text-muted-foreground mb-6">
-            Your appointment has been scheduled.
-          </p>
-          <div className="bg-muted/50 rounded-lg p-4 mb-6 text-left space-y-2">
-            <div className="flex items-center gap-2">
-              <CalendarDays className="w-4 h-4 text-muted-foreground" />
-              <span>{selectedDate?.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+      <section id="booking" className="py-16 px-6">
+        <Card className="max-w-md mx-auto">
+          <CardContent className="pt-8 pb-8 text-center">
+            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
+              <Check className="w-8 h-8 text-primary" />
             </div>
-            <div className="flex items-center gap-2">
-              <Clock className="w-4 h-4 text-muted-foreground" />
-              <span>{selectedTime}</span>
+            <h3 className="font-serif text-2xl font-semibold mb-2">Booking Confirmed!</h3>
+            <p className="text-muted-foreground mb-6">
+              Your appointment has been scheduled.
+            </p>
+            <div className="bg-muted/50 rounded-lg p-4 mb-6 text-left space-y-2">
+              <div className="flex items-center gap-2">
+                <CalendarDays className="w-4 h-4 text-muted-foreground" />
+                <span>{selectedDate?.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-muted-foreground" />
+                <span>{selectedTime}</span>
+              </div>
+              <Separator className="my-2" />
+              <div className="flex items-center justify-between">
+                <span className="font-medium">Total:</span>
+                <span>${calculateTotal()}</span>
+              </div>
+              <div className="flex items-center justify-between text-primary font-semibold">
+                <span>Deposit Paid (25%):</span>
+                <span>${calculateDeposit()}</span>
+              </div>
             </div>
-            <Separator className="my-2" />
-            <div className="flex items-center justify-between">
-              <span className="font-medium">Total:</span>
-              <span>${calculateTotal()}</span>
-            </div>
-            <div className="flex items-center justify-between text-primary font-semibold">
-              <span>Deposit Paid (25%):</span>
-              <span>${calculateDeposit()}</span>
-            </div>
-          </div>
-          <Button onClick={handleReset} data-testid="button-book-another">
-            Book Another Appointment
-          </Button>
-        </CardContent>
-      </Card>
+            <Button onClick={handleReset} data-testid="button-book-another">
+              Book Another Appointment
+            </Button>
+          </CardContent>
+        </Card>
+      </section>
     );
   }
 
@@ -338,7 +389,7 @@ export default function BookingForm({
                   </div>
                   <Button 
                     className="w-full" 
-                    onClick={handleConfirm}
+                    onClick={handleProceedToPayment}
                     disabled={!name || !phone}
                     data-testid="button-confirm-booking"
                   >
