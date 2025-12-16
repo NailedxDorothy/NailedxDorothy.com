@@ -42,6 +42,7 @@ const services: Service[] = [
   { id: "pedi-mask-towels", name: "Pedi Mask + Hot Towels", price: 15, category: "Add-Ons" },
   { id: "acrylic-removal", name: "Acrylic Removal", price: 10, category: "Add-Ons" },
   { id: "luminary-removal", name: "Luminary Removal", price: 0, category: "Add-Ons" },
+  { id: "apres-removal", name: "Apres Removal", price: 0, category: "Add-Ons" },
 ];
 
 interface BookingFormProps {
