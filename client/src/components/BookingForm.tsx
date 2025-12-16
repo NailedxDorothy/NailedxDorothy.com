@@ -41,6 +41,7 @@ const services: Service[] = [
   { id: "pedi-mask", name: "Pedi Mask", price: 5, category: "Add-Ons" },
   { id: "pedi-mask-towels", name: "Pedi Mask + Hot Towels", price: 15, category: "Add-Ons" },
   { id: "acrylic-removal", name: "Acrylic Removal", price: 10, category: "Add-Ons" },
+  { id: "luminary-removal", name: "Luminary Removal", price: 0, category: "Add-Ons" },
 ];
 
 interface BookingFormProps {
@@ -212,7 +213,9 @@ export default function BookingForm({
                           />
                           <span className="text-sm">{service.name}</span>
                         </div>
-                        <span className="text-sm font-medium text-primary">${service.price}</span>
+                        <span className="text-sm font-medium text-primary">
+                          {service.price === 0 ? "No Charge" : `$${service.price}`}
+                        </span>
                       </div>
                     ))}
                   </div>
