@@ -1,17 +1,13 @@
-import nail1 from "@assets/generated_images/pink_white_french_tip_nails.png";
-import nail2 from "@assets/generated_images/pink_ombre_glitter_nails.png";
-import nail3 from "@assets/generated_images/floral_nail_art_pink_base.png";
-import nail4 from "@assets/generated_images/rose_gold_chrome_nails.png";
-import nail5 from "@assets/generated_images/classic_baby_pink_nails.png";
-import nail6 from "@assets/generated_images/pink_marble_nail_art.png";
+import nail1 from "@assets/IMG_1124_1765900145530.jpeg";
+import nail2 from "@assets/IMG_1123_1765900145530.jpeg";
+import nail3 from "@assets/IMG_1122_1765900145530.jpeg";
+import nail4 from "@assets/IMG_1121_1765900145530.jpeg";
 
 const galleryImages = [
-  { src: nail1, alt: "Pink and white French tip nails" },
-  { src: nail2, alt: "Pink ombre glitter nails" },
-  { src: nail3, alt: "Floral nail art on pink base" },
-  { src: nail4, alt: "Rose gold chrome nails" },
-  { src: nail5, alt: "Classic baby pink nails" },
-  { src: nail6, alt: "Pink marble nail art" },
+  { src: nail1, alt: "Candy cane Christmas nail art with rhinestones" },
+  { src: nail2, alt: "Elegant pink nails with gold bow charms" },
+  { src: nail3, alt: "Betty Boop holiday nail art with bows" },
+  { src: nail4, alt: "Burgundy and pink snowflake nail design" },
 ];
 
 export default function NailGallery() {

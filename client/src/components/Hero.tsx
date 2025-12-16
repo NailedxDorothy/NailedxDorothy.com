@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Sparkles } from "lucide-react";
-import nailImage from "@assets/generated_images/pink_white_french_tip_nails.png";
+import nailImage from "@assets/IMG_1123_1765900145530.jpeg";
 
 interface HeroProps {
   onBookNow?: () => void;
