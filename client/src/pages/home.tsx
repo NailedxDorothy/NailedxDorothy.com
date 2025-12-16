@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Services from "@/components/Services";
 import NailGallery from "@/components/NailGallery";
 import BookingForm from "@/components/BookingForm";
 import AdminDashboard from "@/components/AdminDashboard";
@@ -86,7 +85,6 @@ export default function Home() {
         isAdmin={true}
       />
       <Hero onBookNow={scrollToBooking} />
-      <Services />
       <BookingForm 
         bookedSlots={bookedSlots}
         blockedDates={blockedDates}

@@ -11,9 +11,6 @@ export default function Footer() {
           </div>
           
           <nav className="flex flex-wrap justify-center gap-6">
-            <a href="#services" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
-              Services
-            </a>
             <a href="#gallery" className="text-muted-foreground hover:text-foreground transition-colors text-sm">
               Gallery
             </a>

@@ -23,9 +23,6 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#services" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-services">
-              Services
-            </a>
             <a href="#gallery" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-gallery">
               Gallery
             </a>
@@ -58,9 +55,6 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
 
         {mobileMenuOpen && (
           <div className="md:hidden pt-4 pb-2 space-y-3">
-            <a href="#services" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-services-mobile">
-              Services
-            </a>
             <a href="#gallery" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-gallery-mobile">
               Gallery
             </a>
