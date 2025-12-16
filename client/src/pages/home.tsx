@@ -1,56 +1,104 @@
 import { useState } from "react";
+import { useQuery, useMutation } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import NailGallery from "@/components/NailGallery";
 import BookingForm from "@/components/BookingForm";
 import AdminDashboard from "@/components/AdminDashboard";
 import Footer from "@/components/Footer";
-
-interface Appointment {
-  id: string;
-  name: string;
-  phone: string;
-  date: string;
-  time: string;
-}
-
-interface BlockedSlot {
-  date: string;
-  time: string;
-}
+import { queryClient, apiRequest } from "@/lib/queryClient";
+import type { Appointment, BlockedSlot } from "@shared/schema";
 
 export default function Home() {
   const [showAdmin, setShowAdmin] = useState(false);
-  // todo: remove mock functionality - replace with API calls
-  const [appointments, setAppointments] = useState<Appointment[]>([
-    { id: '1', name: 'Sarah Johnson', phone: '555-0123', date: new Date().toISOString().split('T')[0], time: '10:00 AM' },
-    { id: '2', name: 'Emily Davis', phone: '555-0456', date: new Date().toISOString().split('T')[0], time: '2:00 PM' },
-  ]);
-  const [blockedSlots, setBlockedSlots] = useState<BlockedSlot[]>([]);
 
-  const handleBooking = (booking: { name: string; phone: string; date: Date; time: string }) => {
-    const newAppointment: Appointment = {
-      id: Date.now().toString(),
+  const { data: appointments = [] } = useQuery<Appointment[]>({
+    queryKey: ["/api/appointments"],
+  });
+
+  const { data: blockedSlots = [] } = useQuery<BlockedSlot[]>({
+    queryKey: ["/api/blocked-slots"],
+  });
+
+  const createAppointmentMutation = useMutation({
+    mutationFn: async (data: {
+      name: string;
+      phone: string;
+      date: string;
+      time: string;
+      services: string[];
+      total: number;
+      deposit: number;
+    }) => {
+      const res = await apiRequest("POST", "/api/appointments", {
+        ...data,
+        depositPaid: false,
+      });
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/appointments"] });
+    },
+  });
+
+  const deleteAppointmentMutation = useMutation({
+    mutationFn: async (id: string) => {
+      await apiRequest("DELETE", `/api/appointments/${id}`);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/appointments"] });
+    },
+  });
+
+  const blockSlotMutation = useMutation({
+    mutationFn: async (data: { date: string; time: string }) => {
+      const res = await apiRequest("POST", "/api/blocked-slots", data);
+      return res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/blocked-slots"] });
+    },
+  });
+
+  const unblockSlotMutation = useMutation({
+    mutationFn: async (data: { date: string; time: string }) => {
+      await apiRequest("DELETE", "/api/blocked-slots", data);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/blocked-slots"] });
+    },
+  });
+
+  const handleBooking = (booking: { 
+    name: string; 
+    phone: string; 
+    date: Date; 
+    time: string;
+    services: string[];
+    total: number;
+    deposit: number;
+  }) => {
+    createAppointmentMutation.mutate({
       name: booking.name,
       phone: booking.phone,
       date: booking.date.toISOString().split('T')[0],
       time: booking.time,
-    };
-    setAppointments([...appointments, newAppointment]);
+      services: booking.services,
+      total: booking.total,
+      deposit: booking.deposit,
+    });
   };
 
   const handleBlockSlot = (date: string, time: string) => {
-    if (!blockedSlots.some(s => s.date === date && s.time === time)) {
-      setBlockedSlots([...blockedSlots, { date, time }]);
-    }
+    blockSlotMutation.mutate({ date, time });
   };
 
   const handleUnblockSlot = (date: string, time: string) => {
-    setBlockedSlots(blockedSlots.filter(s => !(s.date === date && s.time === time)));
+    unblockSlotMutation.mutate({ date, time });
   };
 
   const handleCancelAppointment = (id: string) => {
-    setAppointments(appointments.filter(a => a.id !== id));
+    deleteAppointmentMutation.mutate(id);
   };
 
   const scrollToBooking = () => {
@@ -58,10 +106,23 @@ export default function Home() {
   };
 
   if (showAdmin) {
+    const adminAppointments = appointments.map(apt => ({
+      id: apt.id,
+      name: apt.name,
+      phone: apt.phone,
+      date: apt.date,
+      time: apt.time,
+    }));
+
+    const adminBlockedSlots = blockedSlots.map(slot => ({
+      date: slot.date,
+      time: slot.time,
+    }));
+
     return (
       <AdminDashboard
-        appointments={appointments}
-        blockedSlots={blockedSlots}
+        appointments={adminAppointments}
+        blockedSlots={adminBlockedSlots}
         onBack={() => setShowAdmin(false)}
         onBlockSlot={handleBlockSlot}
         onUnblockSlot={handleUnblockSlot}
@@ -71,11 +132,15 @@ export default function Home() {
   }
 
   const bookedSlots = appointments.map(a => ({ date: a.date, time: a.time }));
-  const blockedDates = blockedSlots
-    .filter((slot, index, self) => 
-      self.filter(s => s.date === slot.date).length === 9
-    )
-    .map(slot => new Date(slot.date));
+  
+  const allBlockedSlots = blockedSlots.map(s => ({ date: s.date, time: s.time }));
+  const uniqueDates = Array.from(new Set(allBlockedSlots.map(s => s.date)));
+  const blockedDates = uniqueDates
+    .filter(date => {
+      const slotsForDate = allBlockedSlots.filter(s => s.date === date);
+      return slotsForDate.length >= 5;
+    })
+    .map(date => new Date(date));
 
   return (
     <div className="min-h-screen bg-background">
