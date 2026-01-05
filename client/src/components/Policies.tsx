@@ -78,10 +78,6 @@ export default function Policies() {
           ))}
         </div>
         
-        <div className="text-center mt-12 pt-8 border-t border-white/30">
-          <p className="font-serif text-base text-white tracking-wider">NailedxDorothy</p>
-          <p className="text-xs text-white/80 mt-2">MON-FRI 9AM-9PM | 123-456-7890</p>
-        </div>
       </div>
     </section>
   );
