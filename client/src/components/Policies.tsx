@@ -56,9 +56,10 @@ export default function Policies() {
           POLICIES
         </h2>
         <div 
-          className="w-24 h-1 mx-auto mb-12"
+          className="w-32 md:w-48 h-[2px] mx-auto mb-12"
           style={{
-            background: "linear-gradient(90deg, #c0c0c0 0%, #e0e0e0 50%, #c0c0c0 100%)"
+            background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)",
+            boxShadow: "0 0 8px rgba(255,255,255,0.5)"
           }}
         />
         
