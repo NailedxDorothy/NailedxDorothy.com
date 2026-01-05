@@ -35,7 +35,7 @@ const policies = [
 
 export default function Policies() {
   return (
-    <section className="py-16 px-6" style={{ background: "linear-gradient(to bottom, #fdf8f9 0%, #fff 100%)" }}>
+    <section className="py-16 px-6" style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
           <div 
@@ -51,7 +51,7 @@ export default function Policies() {
           </div>
         </div>
         
-        <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-800 text-center mb-4">
+        <h2 className="font-serif text-4xl md:text-5xl font-bold text-white text-center mb-4">
           POLICIES
         </h2>
         <div 
@@ -67,20 +67,20 @@ export default function Policies() {
               key={index}
               className="text-center p-4"
             >
-              <policy.icon className="w-6 h-6 mx-auto mb-3 text-gray-400" strokeWidth={1.5} />
-              <h3 className="font-serif text-sm font-semibold text-gray-700 mb-2 tracking-wider">
+              <policy.icon className="w-6 h-6 mx-auto mb-3 text-white" strokeWidth={1.5} />
+              <h3 className="font-serif text-sm font-semibold text-white mb-2 tracking-wider">
                 {policy.title}
               </h3>
-              <p className="text-xs text-gray-500 leading-relaxed">
+              <p className="text-xs text-white/90 leading-relaxed">
                 {policy.description}
               </p>
             </div>
           ))}
         </div>
         
-        <div className="text-center mt-12 pt-8 border-t border-gray-200">
-          <p className="font-serif text-base text-gray-700 tracking-wider">NailedxDorothy</p>
-          <p className="text-xs text-gray-400 mt-2">MON-FRI 9AM-9PM | 123-456-7890</p>
+        <div className="text-center mt-12 pt-8 border-t border-white/30">
+          <p className="font-serif text-base text-white tracking-wider">NailedxDorothy</p>
+          <p className="text-xs text-white/80 mt-2">MON-FRI 9AM-9PM | 123-456-7890</p>
         </div>
       </div>
     </section>
