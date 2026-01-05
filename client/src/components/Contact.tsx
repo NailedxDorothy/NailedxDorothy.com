@@ -38,7 +38,7 @@ export default function Contact({ onBookNow }: ContactProps) {
         
         <div className="flex items-center justify-center gap-2 mb-10 text-white text-sm">
           <MapPin className="w-4 h-4" />
-          <span>Los Angeles, CA</span>
+          <span>Miami, Florida</span>
         </div>
         
         <div 
