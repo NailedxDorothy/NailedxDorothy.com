@@ -74,7 +74,8 @@ export default function Hero({ onBookNow }: HeroProps) {
             }}
           >
             <div className="py-4 px-8 text-center">
-              <p className="font-serif text-sm md:text-base tracking-[0.2em] uppercase text-gray-800 font-semibold">
+              <p className="font-serif text-sm md:text-base tracking-[0.2em] uppercase font-semibold"
+                 style={{ color: "#d4a5c4" }}>
                 Reserve Your Appointment
               </p>
             </div>
