@@ -39,15 +39,13 @@ export default function Hero({ onBookNow }: HeroProps) {
           />
         </div>
         
-        <div className="relative w-full max-w-[32rem] md:max-w-[40rem] mx-auto mt-4">
+        <div className="relative w-full mt-4">
           <img 
             src={dorothyHeroPhoto} 
             alt="Dorothy Marchics - Nail Artist"
             className="w-full h-auto object-cover"
             style={{ 
-              objectPosition: "center top",
-              maskImage: "radial-gradient(ellipse 75% 80% at center 45%, black 55%, transparent 85%)",
-              WebkitMaskImage: "radial-gradient(ellipse 75% 80% at center 45%, black 55%, transparent 85%)"
+              objectPosition: "center top"
             }}
             data-testid="img-dorothy-hero"
           />
