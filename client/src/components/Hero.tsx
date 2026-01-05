@@ -17,12 +17,9 @@ export default function Hero({ onBookNow }: HeroProps) {
            style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
         
         <div className="text-center mb-6">
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider"
+          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider text-white"
               style={{ 
-                background: "linear-gradient(135deg, #d4a5c4 0%, #f0c4dc 25%, #e8b8d4 50%, #d4a5c4 75%, #c090b0 100%)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text"
+                textShadow: "0 2px 8px rgba(0,0,0,0.2)"
               }}>
             NailedxDorothy
           </h1>
