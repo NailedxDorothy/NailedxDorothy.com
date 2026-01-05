@@ -45,7 +45,7 @@ export default function Policies() {
               boxShadow: "0 4px 15px rgba(192, 192, 192, 0.4), inset 0 1px 0 rgba(255,255,255,0.9)"
             }}
           >
-            <p className="font-serif text-lg tracking-[0.15em] text-gray-700 font-medium">
+            <p className="font-serif text-lg tracking-[0.15em] text-gray-800 font-semibold">
               NailedxDorothy
             </p>
           </div>

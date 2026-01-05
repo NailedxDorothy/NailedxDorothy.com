@@ -58,7 +58,7 @@ export default function Contact({ onBookNow }: ContactProps) {
           data-testid="button-reserve-appointment"
         >
           <div className="py-3 px-10">
-            <p className="font-serif text-xs md:text-sm tracking-[0.2em] uppercase text-gray-700">
+            <p className="font-serif text-xs md:text-sm tracking-[0.2em] uppercase text-gray-800 font-semibold">
               Reserve Your Appointment
             </p>
           </div>
