@@ -54,7 +54,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           </div>
         </div>
         
-        <p className="text-white/90 text-sm md:text-base mt-8 italic text-center"
+        <p className="text-white/90 text-sm md:text-base mt-4 italic text-center"
            style={{ 
              fontFamily: "'Georgia', 'Times New Roman', cursive",
              textShadow: "0 1px 3px rgba(0,0,0,0.2)"
@@ -62,7 +62,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           Dorothy Marchics Your Trusted Artist
         </p>
         
-        <div className="relative z-20 mt-6 w-full max-w-2xl mx-auto">
+        <div className="relative z-20 mt-12 w-full max-w-2xl mx-auto">
           <div 
             className="rounded-full overflow-hidden cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
             onClick={onBookNow}
