@@ -32,7 +32,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           </p>
         </div>
         
-        <div className="relative w-[22rem] h-72 md:w-[28rem] md:h-80 mx-auto mt-4">
+        <div className="relative w-[24rem] h-[22rem] md:w-[32rem] md:h-[26rem] mx-auto mt-4">
           <div 
             className="w-full h-full overflow-hidden"
             style={{
@@ -53,7 +53,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics - Nail Artist"
                 className="w-full h-full object-cover"
                 style={{ 
-                  objectPosition: "center 20%"
+                  objectPosition: "center top"
                 }}
                 data-testid="img-dorothy-hero"
               />
@@ -61,7 +61,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           </div>
         </div>
         
-        <div className="relative z-20 mt-6 w-full max-w-2xl mx-auto">
+        <div className="relative z-20 mt-12 w-full max-w-2xl mx-auto">
           <div 
             className="rounded-full overflow-hidden cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
             onClick={onBookNow}
