@@ -24,12 +24,28 @@ export default function Hero({ onBookNow }: HeroProps) {
               boxShadow: "0 0 8px rgba(255,255,255,0.5)"
             }}
           />
-          <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider text-white"
-              style={{ 
-                textShadow: "0 2px 8px rgba(0,0,0,0.2)"
-              }}>
-            NailedxDorothy
-          </h1>
+          <div className="flex items-center justify-center gap-4">
+            <div 
+              className="w-12 md:w-20 h-[2px]"
+              style={{
+                background: "linear-gradient(90deg, transparent 0%, #a8a8a8 30%, #e8e8e8 60%, #ffffff 100%)",
+                boxShadow: "0 0 8px rgba(255,255,255,0.5)"
+              }}
+            />
+            <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider text-white"
+                style={{ 
+                  textShadow: "0 2px 8px rgba(0,0,0,0.2)"
+                }}>
+              NailedxDorothy
+            </h1>
+            <div 
+              className="w-12 md:w-20 h-[2px]"
+              style={{
+                background: "linear-gradient(90deg, #ffffff 0%, #e8e8e8 40%, #a8a8a8 70%, transparent 100%)",
+                boxShadow: "0 0 8px rgba(255,255,255,0.5)"
+              }}
+            />
+          </div>
           <div 
             className="w-48 md:w-64 h-[2px] mx-auto mt-4"
             style={{
