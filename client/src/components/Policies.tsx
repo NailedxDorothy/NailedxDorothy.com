@@ -72,6 +72,13 @@ export default function Policies() {
               <h3 className="font-serif text-sm font-semibold text-white mb-2 tracking-wider">
                 {policy.title}
               </h3>
+              <div 
+                className="w-16 h-[1px] mx-auto mb-3"
+                style={{
+                  background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)",
+                  boxShadow: "0 0 4px rgba(255,255,255,0.4)"
+                }}
+              />
               <p className="text-xs text-white/90 leading-relaxed">
                 {policy.description}
               </p>
