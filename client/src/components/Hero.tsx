@@ -39,33 +39,18 @@ export default function Hero({ onBookNow }: HeroProps) {
           />
         </div>
         
-        <div className="relative w-[90vw] max-w-[30rem] h-[28rem] md:max-w-[46rem] md:h-[42rem] mx-auto mt-4">
-          <div 
-            className="w-full h-full overflow-hidden"
-            style={{
-              borderRadius: "50% 50% 0 0 / 70% 70% 0 0",
-              background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
-              padding: "5px",
-              boxShadow: "0 4px 20px rgba(192, 192, 192, 0.4), inset 0 1px 0 rgba(255,255,255,0.9)"
+        <div className="relative w-full max-w-[32rem] md:max-w-[40rem] mx-auto mt-4">
+          <img 
+            src={dorothyHeroPhoto} 
+            alt="Dorothy Marchics - Nail Artist"
+            className="w-full h-auto object-cover"
+            style={{ 
+              objectPosition: "center top",
+              maskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 100%)"
             }}
-          >
-            <div 
-              className="w-full h-full overflow-hidden"
-              style={{
-                borderRadius: "50% 50% 0 0 / 70% 70% 0 0"
-              }}
-            >
-              <img 
-                src={dorothyHeroPhoto} 
-                alt="Dorothy Marchics - Nail Artist"
-                className="w-full h-full object-cover"
-                style={{ 
-                  objectPosition: "center top"
-                }}
-                data-testid="img-dorothy-hero"
-              />
-            </div>
-          </div>
+            data-testid="img-dorothy-hero"
+          />
         </div>
         
         <p className="text-white/90 text-sm md:text-base mt-4 italic text-center"
