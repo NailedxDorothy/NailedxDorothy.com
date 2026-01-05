@@ -14,9 +14,16 @@ export default function Contact({ onBookNow }: ContactProps) {
       }}
     >
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-12 text-white">
+        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-3 text-white">
           CONTACT
         </h2>
+        <div 
+          className="w-32 md:w-48 h-[2px] mx-auto mb-12"
+          style={{
+            background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)",
+            boxShadow: "0 0 8px rgba(255,255,255,0.5)"
+          }}
+        />
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
           <div className="flex flex-col items-center gap-2">
