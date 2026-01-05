@@ -23,13 +23,6 @@ export default function Hero({ onBookNow }: HeroProps) {
               }}>
             NailedxDorothy
           </h1>
-          <p className="text-white/90 text-sm md:text-base mt-2 italic"
-             style={{ 
-               fontFamily: "'Georgia', 'Times New Roman', cursive",
-               textShadow: "0 1px 3px rgba(0,0,0,0.2)"
-             }}>
-            Dorothy Marchics Your Trusted Artist
-          </p>
         </div>
         
         <div className="relative w-[90vw] max-w-[30rem] h-[28rem] md:max-w-[46rem] md:h-[42rem] mx-auto mt-4">
@@ -61,7 +54,15 @@ export default function Hero({ onBookNow }: HeroProps) {
           </div>
         </div>
         
-        <div className="relative z-20 mt-16 w-full max-w-2xl mx-auto">
+        <p className="text-white/90 text-sm md:text-base mt-8 italic text-center"
+           style={{ 
+             fontFamily: "'Georgia', 'Times New Roman', cursive",
+             textShadow: "0 1px 3px rgba(0,0,0,0.2)"
+           }}>
+          Dorothy Marchics Your Trusted Artist
+        </p>
+        
+        <div className="relative z-20 mt-6 w-full max-w-2xl mx-auto">
           <div 
             className="rounded-full overflow-hidden cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
             onClick={onBookNow}
