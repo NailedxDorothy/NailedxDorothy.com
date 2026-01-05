@@ -15,7 +15,7 @@ export interface IStorage {
   getAppointments(): Promise<Appointment[]>;
   getAppointmentsByDate(date: string): Promise<Appointment[]>;
   createAppointment(appointment: InsertAppointment): Promise<Appointment>;
-  updateAppointmentPayment(id: string, stripePaymentId: string): Promise<Appointment | undefined>;
+  updateAppointmentPayment(id: string, stripePaymentId: string | null): Promise<Appointment | undefined>;
   deleteAppointment(id: string): Promise<void>;
   
   getBlockedSlots(): Promise<BlockedSlot[]>;
@@ -53,10 +53,10 @@ export class DatabaseStorage implements IStorage {
     return newAppointment;
   }
 
-  async updateAppointmentPayment(id: string, stripePaymentId: string): Promise<Appointment | undefined> {
+  async updateAppointmentPayment(id: string, stripePaymentId: string | null): Promise<Appointment | undefined> {
     const [updated] = await db
       .update(appointments)
-      .set({ depositPaid: true, stripePaymentId })
+      .set({ depositPaid: true, ...(stripePaymentId && { stripePaymentId }) })
       .where(eq(appointments.id, id))
       .returning();
     return updated;

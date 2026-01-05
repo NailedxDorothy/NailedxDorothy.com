@@ -59,15 +59,7 @@ type BookingStep = "category" | "services" | "datetime" | "details" | "payment" 
 interface BookingFormProps {
   bookedSlots?: { date: string; time: string }[];
   blockedDates?: Date[];
-  onBookingComplete?: (booking: { 
-    name: string; 
-    phone: string; 
-    date: Date; 
-    time: string;
-    services: string[];
-    total: number;
-    deposit: number;
-  }) => void;
+  onBookingComplete?: () => void;
 }
 
 export default function BookingForm({ 
@@ -84,6 +76,12 @@ export default function BookingForm({
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [appointmentId, setAppointmentId] = useState<string | null>(null);
+  const [confirmedBooking, setConfirmedBooking] = useState<{
+    date: string;
+    time: string;
+    total: number;
+    deposit: number;
+  } | null>(null);
 
   const allServices = [...manicureServices, ...pedicureServices, ...addOnServices];
 
@@ -152,22 +150,32 @@ export default function BookingForm({
     if (selectedDate && selectedTime && name && phone && selectedServices.length > 0) {
       try {
         const allSelectedServices = [...selectedServices, ...selectedAddOns];
+        const total = calculateTotal();
+        const deposit = calculateDeposit();
+        const dateStr = selectedDate.toISOString().split('T')[0];
+        
         const res = await fetch("/api/appointments", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             name,
             phone,
-            date: selectedDate.toISOString().split('T')[0],
+            date: dateStr,
             time: selectedTime,
             services: allSelectedServices,
-            total: calculateTotal(),
-            deposit: calculateDeposit(),
+            total,
+            deposit,
             depositPaid: false,
           }),
         });
         const appointment = await res.json();
         setAppointmentId(appointment.id);
+        setConfirmedBooking({
+          date: dateStr,
+          time: selectedTime,
+          total,
+          deposit,
+        });
         setStep("payment");
       } catch (error) {
         console.error("Failed to create appointment:", error);
@@ -175,32 +183,27 @@ export default function BookingForm({
     }
   };
 
-  const handlePaymentSuccess = () => {
-    if (selectedDate && onBookingComplete) {
-      onBookingComplete({
-        name,
-        phone,
-        date: selectedDate,
-        time: selectedTime,
-        services: [...selectedServices, ...selectedAddOns],
-        total: calculateTotal(),
-        deposit: calculateDeposit(),
-      });
+  const handlePaymentSuccess = async () => {
+    if (appointmentId) {
+      try {
+        await fetch(`/api/appointments/${appointmentId}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ depositPaid: true }),
+        });
+      } catch (error) {
+        console.error("Failed to update deposit status:", error);
+      }
+    }
+    if (onBookingComplete) {
+      onBookingComplete();
     }
     setStep("success");
   };
 
   const handlePaymentSkip = () => {
-    if (selectedDate && onBookingComplete) {
-      onBookingComplete({
-        name,
-        phone,
-        date: selectedDate,
-        time: selectedTime,
-        services: [...selectedServices, ...selectedAddOns],
-        total: calculateTotal(),
-        deposit: calculateDeposit(),
-      });
+    if (onBookingComplete) {
+      onBookingComplete();
     }
     setStep("success");
   };
@@ -238,10 +241,10 @@ export default function BookingForm({
                 Thank you for booking with Dorothy. You'll receive a confirmation shortly.
               </p>
               <div className="bg-pink-50 dark:bg-pink-900/20 rounded-lg p-4 text-left space-y-2">
-                <p><span className="font-medium">Date:</span> {selectedDate?.toLocaleDateString()}</p>
-                <p><span className="font-medium">Time:</span> {selectedTime}</p>
-                <p><span className="font-medium">Total:</span> ${calculateTotal()}</p>
-                <p><span className="font-medium">Deposit Paid:</span> ${calculateDeposit()}</p>
+                <p><span className="font-medium">Date:</span> {confirmedBooking ? new Date(confirmedBooking.date).toLocaleDateString() : ''}</p>
+                <p><span className="font-medium">Time:</span> {confirmedBooking?.time}</p>
+                <p><span className="font-medium">Total:</span> ${confirmedBooking?.total || 0}</p>
+                <p><span className="font-medium">Deposit Paid:</span> ${confirmedBooking?.deposit || 0}</p>
               </div>
               <Button 
                 className="mt-6" 
@@ -254,6 +257,8 @@ export default function BookingForm({
                   setSelectedTime("");
                   setName("");
                   setPhone("");
+                  setConfirmedBooking(null);
+                  setAppointmentId(null);
                 }}
                 data-testid="button-book-another"
               >
@@ -369,7 +374,7 @@ export default function BookingForm({
                   <div className="flex items-center gap-3">
                     <Checkbox 
                       checked={selectedAddOns.includes(service.id)}
-                      onCheckedChange={() => toggleAddOn(service.id)}
+                      className="pointer-events-none"
                     />
                     <span className="text-sm">{service.name}</span>
                   </div>

@@ -47,6 +47,21 @@ export async function registerRoutes(
     }
   });
 
+  // Update appointment (for deposit paid status)
+  app.patch("/api/appointments/:id", async (req, res) => {
+    try {
+      const { depositPaid } = req.body;
+      if (depositPaid === true) {
+        const updated = await storage.updateAppointmentPayment(req.params.id, null);
+        res.json(updated);
+      } else {
+        res.status(400).json({ error: "Invalid update request" });
+      }
+    } catch (error) {
+      res.status(500).json({ error: "Failed to update appointment" });
+    }
+  });
+
   // Delete appointment
   app.delete("/api/appointments/:id", async (req, res) => {
     try {

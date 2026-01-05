@@ -23,27 +23,6 @@ export default function Home() {
     queryKey: ["/api/blocked-slots"],
   });
 
-  const createAppointmentMutation = useMutation({
-    mutationFn: async (data: {
-      name: string;
-      phone: string;
-      date: string;
-      time: string;
-      services: string[];
-      total: number;
-      deposit: number;
-    }) => {
-      const res = await apiRequest("POST", "/api/appointments", {
-        ...data,
-        depositPaid: false,
-      });
-      return res.json();
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["/api/appointments"] });
-    },
-  });
-
   const deleteAppointmentMutation = useMutation({
     mutationFn: async (id: string) => {
       await apiRequest("DELETE", `/api/appointments/${id}`);
@@ -72,24 +51,8 @@ export default function Home() {
     },
   });
 
-  const handleBooking = (booking: { 
-    name: string; 
-    phone: string; 
-    date: Date; 
-    time: string;
-    services: string[];
-    total: number;
-    deposit: number;
-  }) => {
-    createAppointmentMutation.mutate({
-      name: booking.name,
-      phone: booking.phone,
-      date: booking.date.toISOString().split('T')[0],
-      time: booking.time,
-      services: booking.services,
-      total: booking.total,
-      deposit: booking.deposit,
-    });
+  const handleBookingComplete = () => {
+    queryClient.invalidateQueries({ queryKey: ["/api/appointments"] });
   };
 
   const handleBlockSlot = (date: string, time: string) => {
@@ -162,7 +125,7 @@ export default function Home() {
       <BookingForm 
         bookedSlots={bookedSlots}
         blockedDates={blockedDates}
-        onBookingComplete={handleBooking}
+        onBookingComplete={handleBookingComplete}
       />
       <section id="contact">
         <Contact />
