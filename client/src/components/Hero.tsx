@@ -46,8 +46,8 @@ export default function Hero({ onBookNow }: HeroProps) {
             className="w-full h-auto object-cover"
             style={{ 
               objectPosition: "center top",
-              maskImage: "radial-gradient(ellipse 85% 90% at center 45%, black 70%, transparent 100%)",
-              WebkitMaskImage: "radial-gradient(ellipse 85% 90% at center 45%, black 70%, transparent 100%)"
+              maskImage: "radial-gradient(ellipse 80% 85% at center 45%, black 60%, transparent 95%)",
+              WebkitMaskImage: "radial-gradient(ellipse 80% 85% at center 45%, black 60%, transparent 95%)"
             }}
             data-testid="img-dorothy-hero"
           />
