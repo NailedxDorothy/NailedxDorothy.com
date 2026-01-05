@@ -1,14 +1,14 @@
 import dorothyProfile from "@assets/IMG_1807_1767600860811.jpeg";
-import nailWork1 from "@assets/IMG_1790_1767601087508.jpeg";
-import nailWork2 from "@assets/IMG_1791_1767601087508.jpeg";
-import nailWork3 from "@assets/IMG_1792_1767600992105.jpeg";
-import nailWork4 from "@assets/IMG_1793_1767600992106.jpeg";
+import luminaryImg from "@assets/IMG_1802_1767602841881.png";
+import apresImg from "@assets/IMG_1804_1767602841881.png";
+import acrylicImg from "@assets/IMG_1803_1767602841881.png";
+import pedicureImg from "@assets/IMG_4477_1767602841882.jpeg";
 
 const serviceCategories = [
-  { image: nailWork1, name: "LUMINARY" },
-  { image: nailWork2, name: "APRES" },
-  { image: nailWork3, name: "ACRYLIC" },
-  { image: nailWork4, name: "PEDICURE" },
+  { image: luminaryImg, name: "LUMINARY" },
+  { image: apresImg, name: "APRES" },
+  { image: acrylicImg, name: "ACRYLIC" },
+  { image: pedicureImg, name: "PEDICURE" },
 ];
 
 export default function MeetDorothy() {
@@ -68,30 +68,28 @@ export default function MeetDorothy() {
               </div>
             </div>
             
-            <div className="grid grid-cols-4 gap-2 md:gap-4">
+            <div className="grid grid-cols-4 gap-3 md:gap-6">
               {serviceCategories.map((service, index) => (
                 <div key={index} className="flex flex-col items-center">
                   <div 
-                    className="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden relative flex items-center justify-center"
+                    className="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden relative"
                     style={{
                       background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
                       padding: "3px"
                     }}
                   >
-                    <div className="w-full h-full rounded-full overflow-hidden relative">
+                    <div className="w-full h-full rounded-full overflow-hidden">
                       <img 
                         src={service.image} 
                         alt={service.name}
                         className="w-full h-full object-cover"
                         data-testid={`img-service-${service.name.toLowerCase()}`}
                       />
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
-                        <p className="text-white text-[8px] md:text-xs tracking-wider uppercase font-medium text-center px-1">
-                          {service.name}
-                        </p>
-                      </div>
                     </div>
                   </div>
+                  <p className="text-white text-[10px] md:text-xs tracking-wider uppercase font-medium mt-2 text-center">
+                    {service.name}
+                  </p>
                 </div>
               ))}
             </div>
