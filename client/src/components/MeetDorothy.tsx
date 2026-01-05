@@ -56,6 +56,7 @@ export default function MeetDorothy() {
                       src={dorothyProfile} 
                       alt="Dorothy Marchics"
                       className="w-full h-full object-cover"
+                      style={{ objectPosition: "center 15%" }}
                       data-testid="img-dorothy-profile"
                     />
                   </div>
