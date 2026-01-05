@@ -41,11 +41,11 @@ export default function Policies() {
           <div 
             className="inline-block px-10 py-3 rounded-full mb-8"
             style={{
-              background: "#c0c0c0",
-              boxShadow: "0 2px 10px rgba(0,0,0,0.05)"
+              background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+              boxShadow: "0 4px 15px rgba(192, 192, 192, 0.4), inset 0 1px 0 rgba(255,255,255,0.9)"
             }}
           >
-            <p className="font-serif text-lg tracking-[0.15em] text-white font-medium">
+            <p className="font-serif text-lg tracking-[0.15em] text-gray-700 font-medium">
               NailedxDorothy
             </p>
           </div>

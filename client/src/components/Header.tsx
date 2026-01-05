@@ -16,7 +16,13 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-serif text-sm md:text-base text-white tracking-wider drop-shadow-md">
+            <span className="font-serif text-sm md:text-base tracking-wider drop-shadow-md"
+                  style={{
+                    background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 20%, #ffffff 40%, #d0d0d0 60%, #ffffff 80%, #c0c0c0 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text"
+                  }}>
               Dorothy Marchics Your Trusted Artist
             </span>
           </div>

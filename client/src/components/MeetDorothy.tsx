@@ -25,7 +25,7 @@ export default function MeetDorothy() {
           <div 
             className="absolute inset-0 rounded-[50px] pointer-events-none"
             style={{
-              background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
+              background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
               padding: "4px",
               WebkitMask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
               WebkitMaskComposite: "xor",
@@ -46,8 +46,9 @@ export default function MeetDorothy() {
                 <div 
                   className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden relative"
                   style={{
-                    background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
-                    padding: "4px"
+                    background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                    padding: "4px",
+                    boxShadow: "0 4px 15px rgba(192, 192, 192, 0.4)"
                   }}
                 >
                   <div className="w-full h-full rounded-full overflow-hidden">
@@ -74,8 +75,9 @@ export default function MeetDorothy() {
                   <div 
                     className="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden relative"
                     style={{
-                      background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
-                      padding: "3px"
+                      background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                      padding: "3px",
+                      boxShadow: "0 2px 10px rgba(192, 192, 192, 0.4)"
                     }}
                   >
                     <div className="w-full h-full rounded-full overflow-hidden">

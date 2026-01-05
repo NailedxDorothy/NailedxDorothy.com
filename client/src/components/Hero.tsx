@@ -28,13 +28,14 @@ export default function Hero({ onBookNow }: HeroProps) {
           </h1>
         </div>
         
-        <div className="relative w-72 h-80 md:w-80 md:h-96 mx-auto mt-4">
+        <div className="relative w-80 h-96 md:w-96 md:h-[28rem] mx-auto mt-4">
           <div 
             className="w-full h-full overflow-hidden"
             style={{
               borderRadius: "50% 50% 45% 45% / 40% 40% 55% 55%",
-              background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
-              padding: "4px"
+              background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+              padding: "5px",
+              boxShadow: "0 4px 20px rgba(192, 192, 192, 0.4), inset 0 1px 0 rgba(255,255,255,0.9)"
             }}
           >
             <div 
@@ -46,10 +47,11 @@ export default function Hero({ onBookNow }: HeroProps) {
               <img 
                 src={dorothyHeroPhoto} 
                 alt="Dorothy Marchics - Nail Artist"
-                className="w-full h-full object-cover object-top"
+                className="w-full h-full object-cover"
                 style={{ 
-                  maskImage: "radial-gradient(ellipse 100% 100% at center, black 70%, transparent 100%)",
-                  WebkitMaskImage: "radial-gradient(ellipse 100% 100% at center, black 70%, transparent 100%)"
+                  objectPosition: "center 20%",
+                  maskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)",
+                  WebkitMaskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)"
                 }}
                 data-testid="img-dorothy-hero"
               />
@@ -57,14 +59,14 @@ export default function Hero({ onBookNow }: HeroProps) {
           </div>
         </div>
         
-        <div className="relative z-20 -mt-16 w-full max-w-2xl mx-auto">
+        <div className="relative z-20 mt-6 w-full max-w-2xl mx-auto">
           <div 
             className="rounded-full overflow-hidden cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
             onClick={onBookNow}
             data-testid="button-book-bar"
             style={{
-              background: "#c0c0c0",
-              boxShadow: "0 4px 15px rgba(0,0,0,0.1)"
+              background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+              boxShadow: "0 4px 20px rgba(192, 192, 192, 0.5), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(0,0,0,0.1)"
             }}
           >
             <div className="py-4 px-8 text-center">
