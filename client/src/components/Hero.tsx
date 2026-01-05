@@ -37,7 +37,7 @@ export default function Hero({ onBookNow }: HeroProps) {
               boxShadow: "0 0 8px rgba(255,255,255,0.5)"
             }}
           />
-          <p className="text-white/90 text-sm md:text-base mt-10 italic"
+          <p className="text-white/90 text-sm md:text-base mt-16 italic"
              style={{ 
                fontFamily: "'Georgia', 'Times New Roman', cursive",
                textShadow: "0 1px 3px rgba(0,0,0,0.2)"
