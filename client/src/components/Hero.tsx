@@ -39,13 +39,13 @@ export default function Hero({ onBookNow }: HeroProps) {
           />
         </div>
         
-        <div className="relative w-full mt-4">
+        <div className="relative w-screen -mx-6 mt-4">
           <img 
             src={dorothyHeroPhoto} 
             alt="Dorothy Marchics - Nail Artist"
-            className="w-full h-auto object-cover"
+            className="w-full h-[500px] md:h-[700px] object-cover"
             style={{ 
-              objectPosition: "center top"
+              objectPosition: "center 15%"
             }}
             data-testid="img-dorothy-hero"
           />
