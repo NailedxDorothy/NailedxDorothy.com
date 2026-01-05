@@ -37,9 +37,16 @@ export default function MeetDorothy() {
             <p className="text-center text-white text-xs tracking-[0.25em] uppercase mb-1 font-light">
               Meet Your Nail Artist
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-center mb-8 font-bold text-white">
+            <h2 className="font-serif text-3xl md:text-4xl text-center mb-3 font-bold text-white">
               DOROTHY MARCHICS
             </h2>
+            <div 
+              className="w-32 md:w-48 h-[2px] mx-auto mb-8"
+              style={{
+                background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)",
+                boxShadow: "0 0 8px rgba(255,255,255,0.5)"
+              }}
+            />
             
             <div className="flex flex-col md:flex-row items-center gap-6 mb-10">
               <div className="relative flex-shrink-0">

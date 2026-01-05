@@ -75,6 +75,13 @@ export default function Hero({ onBookNow }: HeroProps) {
            }}>
           Dorothy Marchics Your Trusted Artist
         </p>
+        <div 
+          className="w-32 md:w-48 h-[2px] mx-auto mt-3"
+          style={{
+            background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)",
+            boxShadow: "0 0 8px rgba(255,255,255,0.5)"
+          }}
+        />
         
         <div className="relative z-20 mt-12 w-full max-w-2xl mx-auto">
           <div 
