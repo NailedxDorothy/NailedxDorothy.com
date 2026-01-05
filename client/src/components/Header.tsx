@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Sparkles } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
   onBookNow?: () => void;
@@ -12,33 +12,38 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b">
+    <header className="absolute top-0 left-0 right-0 z-50 bg-transparent">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="h-6 w-6 text-primary" />
-            <span className="font-serif text-2xl font-semibold text-foreground">
-              NailedxDorothy
+            <span className="font-serif text-xl font-semibold text-foreground tracking-wider">
+              NAILED BY DOROTHY
             </span>
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#gallery" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-gallery">
-              Gallery
+            <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-about">
+              About
             </a>
-            <a href="#booking" className="text-muted-foreground hover:text-foreground transition-colors" data-testid="link-booking">
-              Book Now
+            <a href="#work" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-work">
+              Work
+            </a>
+            <a href="#booking" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-booking">
+              Book
+            </a>
+            <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-contact">
+              Contact
             </a>
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
             {isAdmin && (
-              <Button variant="outline" onClick={onAdminClick} data-testid="button-admin">
-                Admin Dashboard
+              <Button variant="outline" size="sm" onClick={onAdminClick} data-testid="button-admin">
+                Admin
               </Button>
             )}
-            <Button onClick={onBookNow} data-testid="button-book-now">
-              Book Appointment
+            <Button size="sm" onClick={onBookNow} data-testid="button-book-now">
+              Book Now
             </Button>
           </div>
 
@@ -54,15 +59,26 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden pt-4 pb-2 space-y-3">
-            <a href="#gallery" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-gallery-mobile">
-              Gallery
+          <div className="md:hidden pt-4 pb-2 space-y-3 bg-background/95 backdrop-blur rounded-lg mt-2 p-4">
+            <a href="#about" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-about-mobile">
+              About
+            </a>
+            <a href="#work" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-work-mobile">
+              Work
             </a>
             <a href="#booking" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-booking-mobile">
-              Book Now
+              Book
             </a>
+            <a href="#contact" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-contact-mobile">
+              Contact
+            </a>
+            {isAdmin && (
+              <Button variant="outline" className="w-full" onClick={onAdminClick} data-testid="button-admin-mobile">
+                Admin Dashboard
+              </Button>
+            )}
             <Button className="w-full mt-2" onClick={onBookNow} data-testid="button-book-now-mobile">
-              Book Appointment
+              Book Now
             </Button>
           </div>
         )}

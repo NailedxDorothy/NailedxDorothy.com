@@ -2,8 +2,11 @@ import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import NailGallery from "@/components/NailGallery";
+import MeetDorothy from "@/components/MeetDorothy";
+import DorothysWork from "@/components/DorothysWork";
 import BookingForm from "@/components/BookingForm";
+import Contact from "@/components/Contact";
+import Policies from "@/components/Policies";
 import AdminDashboard from "@/components/AdminDashboard";
 import Footer from "@/components/Footer";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -138,7 +141,7 @@ export default function Home() {
   const blockedDates = uniqueDates
     .filter(date => {
       const slotsForDate = allBlockedSlots.filter(s => s.date === date);
-      return slotsForDate.length >= 5;
+      return slotsForDate.length >= 7;
     })
     .map(date => new Date(date));
 
@@ -150,12 +153,21 @@ export default function Home() {
         isAdmin={true}
       />
       <Hero onBookNow={scrollToBooking} />
+      <section id="about">
+        <MeetDorothy />
+      </section>
+      <section id="work">
+        <DorothysWork />
+      </section>
       <BookingForm 
         bookedSlots={bookedSlots}
         blockedDates={blockedDates}
         onBookingComplete={handleBooking}
       />
-      <NailGallery />
+      <section id="contact">
+        <Contact />
+      </section>
+      <Policies />
       <Footer />
     </div>
   );

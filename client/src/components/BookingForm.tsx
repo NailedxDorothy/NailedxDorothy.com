@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Calendar } from "@/components/ui/calendar";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
-import { Check, CalendarDays, Clock, DollarSign } from "lucide-react";
+import { ArrowLeft, CalendarDays, Clock, DollarSign, Layers } from "lucide-react";
 import PaymentForm from "./PaymentForm";
 
 const timeSlots = [
@@ -17,34 +17,44 @@ interface Service {
   id: string;
   name: string;
   price: number;
-  category: string;
+  description?: string;
 }
 
-const services: Service[] = [
-  { id: "regular-mani", name: "Regular Mani", price: 20, category: "Manicure" },
-  { id: "gel-mani-basic", name: "Gel Mani (One Color/French)", price: 30, category: "Manicure" },
-  { id: "gel-mani-design", name: "Gel Mani (Any Design)", price: 35, category: "Manicure" },
-  { id: "luminary-basic", name: "Luminary (One Color/French)", price: 50, category: "Manicure" },
-  { id: "luminary-design", name: "Luminary (Any Design)", price: 55, category: "Manicure" },
-  { id: "apres-basic", name: "Apres S-L (One Color/French)", price: 55, category: "Manicure" },
-  { id: "apres-design", name: "Apres S-L (Any Design)", price: 65, category: "Manicure" },
-  { id: "acrylic-basic", name: "Acrylic S-L (One Color/French)", price: 65, category: "Manicure" },
-  { id: "acrylic-design", name: "Acrylic S-L (Any Design)", price: 75, category: "Manicure" },
-  { id: "regular-pedi", name: "Regular Pedi", price: 20, category: "Pedicure" },
-  { id: "gel-pedi", name: "Gel Pedi", price: 30, category: "Pedicure" },
-  { id: "gel-pedi-french", name: "Gel Pedi + French", price: 35, category: "Pedicure" },
-  { id: "gel-extension-pedi", name: "Gel Extension Pedi (All Toes)", price: 55, category: "Pedicure" },
-  { id: "xl-xxl", name: "XL-XXL Apres/Acrylic", price: 15, category: "Add-Ons" },
-  { id: "cartoon", name: "Cartoon Designs", price: 15, category: "Add-Ons" },
-  { id: "blinged", name: "Full Blinged Out Nails", price: 15, category: "Add-Ons" },
-  { id: "3d-extreme", name: "Extreme 3D Nails", price: 15, category: "Add-Ons" },
-  { id: "3d-pedi", name: "3D Flowers/Charms/Rhinestones on Pedi", price: 10, category: "Add-Ons" },
-  { id: "pedi-mask", name: "Pedi Mask", price: 5, category: "Add-Ons" },
-  { id: "pedi-mask-towels", name: "Pedi Mask + Hot Towels", price: 15, category: "Add-Ons" },
-  { id: "acrylic-removal", name: "Acrylic Removal", price: 10, category: "Add-Ons" },
-  { id: "luminary-removal", name: "Luminary Removal", price: 0, category: "Add-Ons" },
-  { id: "apres-removal", name: "Apres Removal", price: 0, category: "Add-Ons" },
+const manicureServices: Service[] = [
+  { id: "regular-mani", name: "Regular Mani", price: 20 },
+  { id: "gel-mani-basic", name: "Gel Mani (One Color/French)", price: 30 },
+  { id: "gel-mani-design", name: "Gel Mani (Any Design)", price: 35 },
+  { id: "luminary-basic", name: "Luminary (One Color/French)", price: 50 },
+  { id: "luminary-design", name: "Luminary (Any Design)", price: 55 },
+  { id: "apres-basic", name: "Apres S-L (One Color/French)", price: 55 },
+  { id: "apres-design", name: "Apres S-L (Any Design)", price: 65 },
+  { id: "acrylic-basic", name: "Acrylic S-L (One Color/French)", price: 65 },
+  { id: "acrylic-design", name: "Acrylic S-L (Any Design)", price: 75 },
 ];
+
+const pedicureServices: Service[] = [
+  { id: "regular-pedi", name: "Regular Pedi", price: 20 },
+  { id: "gel-pedi", name: "Gel Pedi", price: 30 },
+  { id: "gel-pedi-french", name: "Gel Pedi + French (+$5)", price: 35 },
+  { id: "gel-pedi-extension", name: "Gel Pedi + 2 Gel Extensions (+$13)", price: 43 },
+  { id: "gel-extension-pedi", name: "Gel Extension Pedi (All Toes)", price: 55 },
+];
+
+const addOnServices: Service[] = [
+  { id: "xl-xxl", name: "XL-XXL Apres/Acrylic", price: 15 },
+  { id: "cartoon", name: "Cartoon Designs", price: 15 },
+  { id: "blinged", name: "Full Blinged Out Nails", price: 15 },
+  { id: "3d-extreme", name: "Extreme 3D Nails", price: 15 },
+  { id: "3d-pedi", name: "3D Flowers/Charms/Rhinestones (Pedi)", price: 10 },
+  { id: "pedi-mask", name: "Pedi Mask", price: 5 },
+  { id: "pedi-mask-towels", name: "Pedi Mask + Hot Towels", price: 15 },
+  { id: "acrylic-removal", name: "Acrylic Removal", price: 10 },
+  { id: "luminary-removal", name: "Luminary Removal", price: 0, description: "No Charge" },
+  { id: "apres-removal", name: "Apres Removal", price: 0, description: "No Charge" },
+];
+
+type Category = "manicure" | "pedicure" | null;
+type BookingStep = "category" | "services" | "datetime" | "details" | "payment" | "success";
 
 interface BookingFormProps {
   bookedSlots?: { date: string; time: string }[];
@@ -65,13 +75,17 @@ export default function BookingForm({
   blockedDates = [],
   onBookingComplete 
 }: BookingFormProps) {
+  const [step, setStep] = useState<BookingStep>("category");
+  const [selectedCategory, setSelectedCategory] = useState<Category>(null);
+  const [selectedServices, setSelectedServices] = useState<string[]>([]);
+  const [selectedAddOns, setSelectedAddOns] = useState<string[]>([]);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(undefined);
   const [selectedTime, setSelectedTime] = useState<string>("");
-  const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [step, setStep] = useState<"select" | "payment" | "success">("select");
   const [appointmentId, setAppointmentId] = useState<string | null>(null);
+
+  const allServices = [...manicureServices, ...pedicureServices, ...addOnServices];
 
   const isSlotBooked = (time: string) => {
     if (!selectedDate) return false;
@@ -93,20 +107,51 @@ export default function BookingForm({
     );
   };
 
+  const toggleAddOn = (serviceId: string) => {
+    setSelectedAddOns(prev => 
+      prev.includes(serviceId) 
+        ? prev.filter(id => id !== serviceId)
+        : [...prev, serviceId]
+    );
+  };
+
   const calculateTotal = () => {
-    return selectedServices.reduce((total, serviceId) => {
-      const service = services.find(s => s.id === serviceId);
+    const servicesTotal = selectedServices.reduce((total, serviceId) => {
+      const service = allServices.find(s => s.id === serviceId);
       return total + (service?.price || 0);
     }, 0);
+    const addOnsTotal = selectedAddOns.reduce((total, serviceId) => {
+      const service = addOnServices.find(s => s.id === serviceId);
+      return total + (service?.price || 0);
+    }, 0);
+    return servicesTotal + addOnsTotal;
   };
 
   const calculateDeposit = () => {
     return Math.ceil(calculateTotal() * 0.25);
   };
 
+  const handleCategorySelect = (category: Category) => {
+    setSelectedCategory(category);
+    setSelectedServices([]);
+    setStep("services");
+  };
+
+  const handleBack = () => {
+    if (step === "services") {
+      setStep("category");
+      setSelectedCategory(null);
+    } else if (step === "datetime") {
+      setStep("services");
+    } else if (step === "details") {
+      setStep("datetime");
+    }
+  };
+
   const handleProceedToPayment = async () => {
     if (selectedDate && selectedTime && name && phone && selectedServices.length > 0) {
       try {
+        const allSelectedServices = [...selectedServices, ...selectedAddOns];
         const res = await fetch("/api/appointments", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -115,7 +160,7 @@ export default function BookingForm({
             phone,
             date: selectedDate.toISOString().split('T')[0],
             time: selectedTime,
-            services: selectedServices,
+            services: allSelectedServices,
             total: calculateTotal(),
             deposit: calculateDeposit(),
             depositPaid: false,
@@ -125,58 +170,52 @@ export default function BookingForm({
         setAppointmentId(appointment.id);
         setStep("payment");
       } catch (error) {
-        console.error("Failed to create appointment", error);
+        console.error("Failed to create appointment:", error);
       }
     }
   };
 
   const handlePaymentSuccess = () => {
-    onBookingComplete?.({ 
-      name, 
-      phone, 
-      date: selectedDate!, 
-      time: selectedTime,
-      services: selectedServices,
-      total: calculateTotal(),
-      deposit: calculateDeposit()
-    });
+    if (selectedDate && onBookingComplete) {
+      onBookingComplete({
+        name,
+        phone,
+        date: selectedDate,
+        time: selectedTime,
+        services: [...selectedServices, ...selectedAddOns],
+        total: calculateTotal(),
+        deposit: calculateDeposit(),
+      });
+    }
     setStep("success");
   };
 
-  const handleReset = () => {
-    setSelectedDate(undefined);
-    setSelectedTime("");
-    setSelectedServices([]);
-    setName("");
-    setPhone("");
-    setStep("select");
+  const handlePaymentSkip = () => {
+    if (selectedDate && onBookingComplete) {
+      onBookingComplete({
+        name,
+        phone,
+        date: selectedDate,
+        time: selectedTime,
+        services: [...selectedServices, ...selectedAddOns],
+        total: calculateTotal(),
+        deposit: calculateDeposit(),
+      });
+    }
+    setStep("success");
   };
 
-  const groupedServices = services.reduce((acc, service) => {
-    if (!acc[service.category]) {
-      acc[service.category] = [];
-    }
-    acc[service.category].push(service);
-    return acc;
-  }, {} as Record<string, Service[]>);
+  const currentServices = selectedCategory === "manicure" ? manicureServices : pedicureServices;
 
   if (step === "payment" && appointmentId) {
     return (
-      <section id="booking" className="py-16 px-6">
+      <section id="booking" className="py-16 px-6 bg-white dark:bg-background">
         <div className="max-w-md mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="font-serif text-3xl font-semibold text-foreground mb-2">
-              Complete Your Booking
-            </h2>
-            <p className="text-muted-foreground">
-              Pay your 25% deposit to confirm your appointment
-            </p>
-          </div>
           <PaymentForm
-            amount={calculateDeposit()}
             appointmentId={appointmentId}
+            amount={calculateDeposit()}
             onSuccess={handlePaymentSuccess}
-            onCancel={() => setStep("select")}
+            onCancel={handlePaymentSkip}
           />
         </div>
       </section>
@@ -185,224 +224,333 @@ export default function BookingForm({
 
   if (step === "success") {
     return (
-      <section id="booking" className="py-16 px-6">
-        <Card className="max-w-md mx-auto">
-          <CardContent className="pt-8 pb-8 text-center">
-            <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-              <Check className="w-8 h-8 text-primary" />
-            </div>
-            <h3 className="font-serif text-2xl font-semibold mb-2">Booking Confirmed!</h3>
-            <p className="text-muted-foreground mb-6">
-              Your appointment has been scheduled.
-            </p>
-            <div className="bg-muted/50 rounded-lg p-4 mb-6 text-left space-y-2">
-              <div className="flex items-center gap-2">
-                <CalendarDays className="w-4 h-4 text-muted-foreground" />
-                <span>{selectedDate?.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}</span>
+      <section id="booking" className="py-16 px-6 bg-white dark:bg-background">
+        <div className="max-w-md mx-auto text-center">
+          <Card className="border-pink-200 dark:border-pink-800">
+            <CardContent className="pt-8 pb-8">
+              <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-pink-100 dark:bg-pink-900/50 flex items-center justify-center">
+                <svg className="w-8 h-8 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                </svg>
               </div>
-              <div className="flex items-center gap-2">
-                <Clock className="w-4 h-4 text-muted-foreground" />
-                <span>{selectedTime}</span>
+              <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Appointment Confirmed!</h2>
+              <p className="text-muted-foreground mb-6">
+                Thank you for booking with Dorothy. You'll receive a confirmation shortly.
+              </p>
+              <div className="bg-pink-50 dark:bg-pink-900/20 rounded-lg p-4 text-left space-y-2">
+                <p><span className="font-medium">Date:</span> {selectedDate?.toLocaleDateString()}</p>
+                <p><span className="font-medium">Time:</span> {selectedTime}</p>
+                <p><span className="font-medium">Total:</span> ${calculateTotal()}</p>
+                <p><span className="font-medium">Deposit Paid:</span> ${calculateDeposit()}</p>
               </div>
-              <Separator className="my-2" />
-              <div className="flex items-center justify-between">
-                <span className="font-medium">Total:</span>
-                <span>${calculateTotal()}</span>
-              </div>
-              <div className="flex items-center justify-between text-primary font-semibold">
-                <span>Deposit Paid (25%):</span>
-                <span>${calculateDeposit()}</span>
-              </div>
-            </div>
-            <Button onClick={handleReset} data-testid="button-book-another">
-              Book Another Appointment
-            </Button>
-          </CardContent>
-        </Card>
+              <Button 
+                className="mt-6" 
+                onClick={() => {
+                  setStep("category");
+                  setSelectedCategory(null);
+                  setSelectedServices([]);
+                  setSelectedAddOns([]);
+                  setSelectedDate(undefined);
+                  setSelectedTime("");
+                  setName("");
+                  setPhone("");
+                }}
+                data-testid="button-book-another"
+              >
+                Book Another Appointment
+              </Button>
+            </CardContent>
+          </Card>
+        </div>
       </section>
     );
   }
 
   return (
-    <section id="booking" className="py-16 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section id="booking" className="py-16 px-6 bg-white dark:bg-background">
+      <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="font-serif text-4xl font-semibold text-foreground mb-4">
-            Book Your Appointment
-          </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            Select your services, date and time below. A 25% deposit is required to confirm your booking.
-          </p>
+          <div className="flex items-center justify-center gap-2 mb-2">
+            <Layers className="w-5 h-5 text-gray-400" />
+            <span className="text-muted-foreground">
+              {step === "category" && "Select Category"}
+              {step === "services" && "Select Appointment"}
+              {step === "datetime" && "Select Date & Time"}
+              {step === "details" && "Your Details"}
+            </span>
+          </div>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8">
-          <Card className="lg:col-span-2">
-            <CardHeader>
-              <CardTitle>Select Services</CardTitle>
-              <CardDescription>Choose the services you'd like</CardDescription>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {Object.entries(groupedServices).map(([category, categoryServices]) => (
-                <div key={category}>
-                  <h4 className="font-semibold text-sm text-muted-foreground mb-3">{category}</h4>
-                  <div className="grid sm:grid-cols-2 gap-2">
-                    {categoryServices.map((service) => (
-                      <div
-                        key={service.id}
-                        className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer transition-colors ${
-                          selectedServices.includes(service.id) 
-                            ? 'border-primary bg-primary/5' 
-                            : 'hover:bg-muted/50'
-                        }`}
-                        onClick={() => toggleService(service.id)}
-                        data-testid={`service-${service.id}`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <Checkbox 
-                            checked={selectedServices.includes(service.id)}
-                            onCheckedChange={() => toggleService(service.id)}
-                            data-testid={`checkbox-${service.id}`}
-                          />
-                          <span className="text-sm">{service.name}</span>
-                        </div>
-                        <span className="text-sm font-medium text-primary">
-                          {service.price === 0 ? "No Charge" : `$${service.price}`}
-                        </span>
-                      </div>
-                    ))}
+        {step !== "category" && (
+          <Button 
+            variant="ghost" 
+            onClick={handleBack} 
+            className="mb-6"
+            data-testid="button-back"
+          >
+            <ArrowLeft className="w-4 h-4 mr-2" />
+            Back
+          </Button>
+        )}
+
+        {step === "category" && (
+          <div className="max-w-lg mx-auto space-y-4">
+            <Card 
+              className="cursor-pointer hover-elevate border-2 hover:border-pink-300 transition-colors"
+              onClick={() => handleCategorySelect("manicure")}
+              data-testid="card-category-manicure"
+            >
+              <CardContent className="p-6 flex items-center justify-between">
+                <h3 className="font-serif text-2xl font-semibold">Manicure</h3>
+                <Button variant="default" className="bg-gray-900 hover:bg-gray-800 text-white dark:bg-gray-100 dark:text-gray-900">
+                  SELECT
+                </Button>
+              </CardContent>
+            </Card>
+            
+            <Card 
+              className="cursor-pointer hover-elevate border-2 hover:border-pink-300 transition-colors"
+              onClick={() => handleCategorySelect("pedicure")}
+              data-testid="card-category-pedicure"
+            >
+              <CardContent className="p-6 flex items-center justify-between">
+                <h3 className="font-serif text-2xl font-semibold">Pedicure</h3>
+                <Button variant="default" className="bg-gray-900 hover:bg-gray-800 text-white dark:bg-gray-100 dark:text-gray-900">
+                  SELECT
+                </Button>
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {step === "services" && (
+          <div className="max-w-lg mx-auto">
+            <h3 className="font-serif text-xl font-semibold mb-6 capitalize">{selectedCategory}</h3>
+            <div className="space-y-3">
+              {currentServices.map(service => (
+                <Card 
+                  key={service.id}
+                  className={`cursor-pointer hover-elevate border-2 transition-colors ${
+                    selectedServices.includes(service.id) ? "border-pink-400 bg-pink-50 dark:bg-pink-900/20" : "hover:border-pink-300"
+                  }`}
+                  onClick={() => toggleService(service.id)}
+                  data-testid={`card-service-${service.id}`}
+                >
+                  <CardContent className="p-4 flex items-center justify-between">
+                    <div>
+                      <h4 className="font-medium text-foreground">{service.name}</h4>
+                      <p className="text-sm text-muted-foreground">${service.price}.00</p>
+                    </div>
+                    <Button 
+                      variant={selectedServices.includes(service.id) ? "default" : "outline"}
+                      size="sm"
+                      className={selectedServices.includes(service.id) ? "bg-pink-500 hover:bg-pink-600" : ""}
+                    >
+                      {selectedServices.includes(service.id) ? "SELECTED" : "SELECT"}
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <Separator className="my-8" />
+            
+            <h3 className="font-serif text-lg font-semibold mb-4">Add-Ons (Optional)</h3>
+            <div className="space-y-2">
+              {addOnServices.map(service => (
+                <div 
+                  key={service.id}
+                  className={`flex items-center justify-between p-3 rounded-lg border cursor-pointer hover-elevate ${
+                    selectedAddOns.includes(service.id) ? "border-pink-400 bg-pink-50 dark:bg-pink-900/20" : "border-border"
+                  }`}
+                  onClick={() => toggleAddOn(service.id)}
+                  data-testid={`addon-${service.id}`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Checkbox 
+                      checked={selectedAddOns.includes(service.id)}
+                      onCheckedChange={() => toggleAddOn(service.id)}
+                    />
+                    <span className="text-sm">{service.name}</span>
                   </div>
+                  <span className="text-sm text-muted-foreground">
+                    {service.description || `$${service.price}`}
+                  </span>
                 </div>
               ))}
-              <p className="text-xs text-muted-foreground">
-                Note: Apres/Luminary Removal - No Charge
-              </p>
-            </CardContent>
-          </Card>
+            </div>
 
-          <div className="space-y-6">
+            {selectedServices.length > 0 && (
+              <div className="mt-8 p-4 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                <div className="flex justify-between font-medium mb-2">
+                  <span>Subtotal</span>
+                  <span>${calculateTotal()}</span>
+                </div>
+                <div className="flex justify-between text-sm text-muted-foreground mb-4">
+                  <span>Deposit Required (25%)</span>
+                  <span>${calculateDeposit()}</span>
+                </div>
+                <Button 
+                  className="w-full" 
+                  onClick={() => setStep("datetime")}
+                  data-testid="button-continue-datetime"
+                >
+                  Continue to Date & Time
+                </Button>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === "datetime" && (
+          <div className="grid md:grid-cols-2 gap-8">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
                   <CalendarDays className="w-5 h-5" />
-                  Date & Time
+                  Select Date
                 </CardTitle>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent>
                 <Calendar
                   mode="single"
                   selected={selectedDate}
-                  onSelect={(date) => {
-                    setSelectedDate(date);
-                    setSelectedTime("");
-                  }}
+                  onSelect={setSelectedDate}
                   disabled={isDateBlocked}
                   className="rounded-md border"
-                  data-testid="calendar-date-picker"
+                  data-testid="calendar-date"
                 />
-                
-                <div>
-                  <p className="text-sm text-muted-foreground mb-2">
-                    {selectedDate 
-                      ? `Available times for ${selectedDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
-                      : "Select a date first"
-                    }
-                  </p>
-                  <div className="grid grid-cols-2 gap-2">
-                    {timeSlots.map((time) => {
-                      const booked = isSlotBooked(time);
-                      const isSelected = selectedTime === time;
-                      return (
-                        <Button
-                          key={time}
-                          variant={isSelected ? "default" : "outline"}
-                          size="sm"
-                          disabled={!selectedDate || booked}
-                          onClick={() => setSelectedTime(time)}
-                          className={`${booked ? "opacity-50 line-through" : ""}`}
-                          data-testid={`button-time-${time.replace(/\s/g, '-')}`}
-                        >
-                          {time}
-                        </Button>
-                      );
-                    })}
-                  </div>
-                </div>
               </CardContent>
             </Card>
 
-            {selectedServices.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2">
-                    <DollarSign className="w-5 h-5" />
-                    Order Summary
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-3">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <Clock className="w-5 h-5" />
+                  Select Time
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-2 gap-2">
+                  {timeSlots.map((time) => {
+                    const booked = isSlotBooked(time);
+                    const isSelected = selectedTime === time;
+                    return (
+                      <Button
+                        key={time}
+                        variant={isSelected ? "default" : "outline"}
+                        size="sm"
+                        disabled={!selectedDate || booked}
+                        onClick={() => setSelectedTime(time)}
+                        className={`${booked ? "opacity-50 line-through" : ""}`}
+                        data-testid={`button-time-${time.replace(/\s/g, '-')}`}
+                      >
+                        {time}
+                      </Button>
+                    );
+                  })}
+                </div>
+                
+                {selectedDate && selectedTime && (
+                  <Button 
+                    className="w-full mt-6" 
+                    onClick={() => setStep("details")}
+                    data-testid="button-continue-details"
+                  >
+                    Continue to Details
+                  </Button>
+                )}
+              </CardContent>
+            </Card>
+          </div>
+        )}
+
+        {step === "details" && (
+          <div className="max-w-lg mx-auto">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <DollarSign className="w-5 h-5" />
+                  Order Summary
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2 text-sm">
                   {selectedServices.map(serviceId => {
-                    const service = services.find(s => s.id === serviceId);
+                    const service = allServices.find(s => s.id === serviceId);
                     return service ? (
-                      <div key={serviceId} className="flex justify-between text-sm">
+                      <div key={serviceId} className="flex justify-between">
                         <span>{service.name}</span>
                         <span>${service.price}</span>
                       </div>
                     ) : null;
                   })}
-                  <Separator />
-                  <div className="flex justify-between font-medium">
-                    <span>Total</span>
-                    <span>${calculateTotal()}</span>
-                  </div>
-                  <div className="flex justify-between text-primary font-semibold">
-                    <span>Deposit Required (25%)</span>
-                    <span>${calculateDeposit()}</span>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
+                  {selectedAddOns.map(serviceId => {
+                    const service = addOnServices.find(s => s.id === serviceId);
+                    return service ? (
+                      <div key={serviceId} className="flex justify-between text-muted-foreground">
+                        <span>{service.name}</span>
+                        <span>{service.description || `$${service.price}`}</span>
+                      </div>
+                    ) : null;
+                  })}
+                </div>
+                <Separator />
+                <div className="flex justify-between font-medium">
+                  <span>Total</span>
+                  <span>${calculateTotal()}</span>
+                </div>
+                <div className="flex justify-between text-pink-600 dark:text-pink-400 font-semibold">
+                  <span>Deposit Required (25%)</span>
+                  <span>${calculateDeposit()}</span>
+                </div>
+                <div className="bg-pink-50 dark:bg-pink-900/20 rounded-lg p-3 text-sm">
+                  <p><span className="font-medium">Date:</span> {selectedDate?.toLocaleDateString()}</p>
+                  <p><span className="font-medium">Time:</span> {selectedTime}</p>
+                </div>
+              </CardContent>
+            </Card>
 
-            {selectedDate && selectedTime && selectedServices.length > 0 && (
-              <Card>
-                <CardHeader>
-                  <CardTitle>Your Details</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">Name</Label>
-                    <Input
-                      id="name"
-                      placeholder="Your name"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      data-testid="input-name"
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="phone">Phone Number</Label>
-                    <Input
-                      id="phone"
-                      placeholder="Your phone number"
-                      value={phone}
-                      onChange={(e) => setPhone(e.target.value)}
-                      data-testid="input-phone"
-                    />
-                  </div>
-                  <Button 
-                    className="w-full" 
-                    onClick={handleProceedToPayment}
-                    disabled={!name || !phone}
-                    data-testid="button-confirm-booking"
-                  >
-                    Pay ${calculateDeposit()} Deposit & Book
-                  </Button>
-                  <p className="text-xs text-center text-muted-foreground">
-                    Remaining ${calculateTotal() - calculateDeposit()} due at appointment
-                  </p>
-                </CardContent>
-              </Card>
-            )}
+            <Card className="mt-6">
+              <CardHeader>
+                <CardTitle>Your Details</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="name">Name</Label>
+                  <Input
+                    id="name"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    data-testid="input-name"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">Phone Number</Label>
+                  <Input
+                    id="phone"
+                    placeholder="Your phone number"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    data-testid="input-phone"
+                  />
+                </div>
+                <Button 
+                  className="w-full" 
+                  onClick={handleProceedToPayment}
+                  disabled={!name || !phone}
+                  data-testid="button-confirm-booking"
+                >
+                  Pay ${calculateDeposit()} Deposit & Book
+                </Button>
+                <p className="text-xs text-center text-muted-foreground">
+                  Remaining ${calculateTotal() - calculateDeposit()} due at appointment
+                </p>
+              </CardContent>
+            </Card>
           </div>
-        </div>
+        )}
       </div>
     </section>
   );
