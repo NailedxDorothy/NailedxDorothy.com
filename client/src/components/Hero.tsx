@@ -32,11 +32,11 @@ export default function Hero({ onBookNow }: HeroProps) {
           </p>
         </div>
         
-        <div className="relative w-80 h-96 md:w-96 md:h-[28rem] mx-auto mt-4">
+        <div className="relative w-[22rem] h-72 md:w-[28rem] md:h-80 mx-auto mt-4">
           <div 
             className="w-full h-full overflow-hidden"
             style={{
-              borderRadius: "50% 50% 45% 45% / 40% 40% 55% 55%",
+              borderRadius: "50% 50% 0 0 / 100% 100% 0 0",
               background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
               padding: "5px",
               boxShadow: "0 4px 20px rgba(192, 192, 192, 0.4), inset 0 1px 0 rgba(255,255,255,0.9)"
@@ -45,7 +45,7 @@ export default function Hero({ onBookNow }: HeroProps) {
             <div 
               className="w-full h-full overflow-hidden"
               style={{
-                borderRadius: "50% 50% 45% 45% / 40% 40% 55% 55%"
+                borderRadius: "50% 50% 0 0 / 100% 100% 0 0"
               }}
             >
               <img 
@@ -53,9 +53,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics - Nail Artist"
                 className="w-full h-full object-cover"
                 style={{ 
-                  objectPosition: "center center",
-                  maskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)",
-                  WebkitMaskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)"
+                  objectPosition: "center 20%"
                 }}
                 data-testid="img-dorothy-hero"
               />
