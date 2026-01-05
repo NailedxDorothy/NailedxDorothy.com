@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import dorothyHeroPhoto from "@assets/IMG_1808_1767604616110.jpeg";
+import dorothyHeroPhoto from "@assets/IMG_1808_1767604676453.jpeg";
 
 interface HeroProps {
   onBookNow?: () => void;
