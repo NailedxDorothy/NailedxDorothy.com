@@ -32,7 +32,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           </p>
         </div>
         
-        <div className="relative w-[24rem] h-[22rem] md:w-[32rem] md:h-[26rem] mx-auto mt-4">
+        <div className="relative w-[26rem] h-[30rem] md:w-[38rem] md:h-[36rem] mx-auto mt-4">
           <div 
             className="w-full h-full overflow-hidden"
             style={{
@@ -61,7 +61,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           </div>
         </div>
         
-        <div className="relative z-20 mt-12 w-full max-w-2xl mx-auto">
+        <div className="relative z-20 mt-16 w-full max-w-2xl mx-auto">
           <div 
             className="rounded-full overflow-hidden cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
             onClick={onBookNow}
