@@ -41,15 +41,12 @@ export default function Policies() {
           <div 
             className="inline-block px-10 py-3 rounded-full mb-8"
             style={{
-              background: "linear-gradient(135deg, #d8d8d8 0%, #f0f0f0 20%, #ffffff 40%, #c8c8c8 60%, #b0b0b0 80%, #d8d8d8 100%)",
+              background: "#c0c0c0",
               boxShadow: "0 2px 10px rgba(0,0,0,0.05)"
             }}
           >
-            <p className="font-serif text-lg tracking-[0.15em] text-gray-700 font-medium">
-              NAILED BY DOROTHY MARCHICS
-            </p>
-            <p className="text-xs text-gray-500 italic mt-1">
-              Nail Artistry by Dorothy Marchics
+            <p className="font-serif text-lg tracking-[0.15em] text-white font-medium">
+              NailedxDorothy
             </p>
           </div>
         </div>
@@ -82,8 +79,7 @@ export default function Policies() {
         </div>
         
         <div className="text-center mt-12 pt-8 border-t border-gray-200">
-          <p className="font-serif text-base text-gray-700 tracking-wider">NAILED BY DOROTHY MARCHICS</p>
-          <p className="text-xs text-gray-500 italic mt-1">Nail Artistry by Dorothy Marchics</p>
+          <p className="font-serif text-base text-gray-700 tracking-wider">NailedxDorothy</p>
           <p className="text-xs text-gray-400 mt-2">MON-FRI 9AM-9PM | 123-456-7890</p>
         </div>
       </div>

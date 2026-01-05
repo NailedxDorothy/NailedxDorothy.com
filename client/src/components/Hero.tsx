@@ -17,7 +17,6 @@ export default function Hero({ onBookNow }: HeroProps) {
            style={{ background: "linear-gradient(to bottom, #fdf8f9 0%, #fff 50%, #fdf8f9 100%)" }}>
         
         <div className="text-center mb-6">
-          <p className="font-serif text-pink-300 italic text-2xl md:text-3xl mb-2">The</p>
           <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider"
               style={{ 
                 background: "linear-gradient(135deg, #d4a5c4 0%, #f0c4dc 25%, #e8b8d4 50%, #d4a5c4 75%, #c090b0 100%)",
@@ -25,11 +24,8 @@ export default function Hero({ onBookNow }: HeroProps) {
                 WebkitTextFillColor: "transparent",
                 backgroundClip: "text"
               }}>
-            NAIL STUDIO
+            NailedxDorothy
           </h1>
-          <p className="text-xs md:text-sm tracking-[0.3em] text-gray-500 mt-2 uppercase">
-            Nail Artistry by Dorothy Marchics
-          </p>
         </div>
         
         <div className="relative w-full max-w-sm mx-auto mt-4">
@@ -51,19 +47,13 @@ export default function Hero({ onBookNow }: HeroProps) {
             onClick={onBookNow}
             data-testid="button-book-bar"
             style={{
-              background: "linear-gradient(135deg, #e8e8e8 0%, #f5f5f5 20%, #ffffff 40%, #d0d0d0 60%, #c0c0c0 80%, #e8e8e8 100%)",
-              boxShadow: "0 4px 15px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.8), inset 0 -1px 0 rgba(0,0,0,0.05)"
+              background: "#c0c0c0",
+              boxShadow: "0 4px 15px rgba(0,0,0,0.1)"
             }}
           >
             <div className="py-4 px-8 text-center">
-              <p className="font-serif text-sm md:text-base tracking-[0.2em] uppercase"
-                 style={{ 
-                   background: "linear-gradient(135deg, #666 0%, #333 50%, #666 100%)",
-                   WebkitBackgroundClip: "text",
-                   WebkitTextFillColor: "transparent",
-                   backgroundClip: "text"
-                 }}>
-                Reserve Your Appointment Below
+              <p className="font-serif text-sm md:text-base tracking-[0.2em] uppercase text-white">
+                Reserve Your Appointment
               </p>
             </div>
           </div>

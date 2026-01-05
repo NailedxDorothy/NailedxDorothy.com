@@ -16,11 +16,8 @@ export default function Footer() {
                     WebkitTextFillColor: "transparent",
                     backgroundClip: "text"
                   }}>
-              NAILED BY DOROTHY MARCHICS
+              NailedxDorothy
             </span>
-            <p className="text-xs text-gray-500 italic mt-1">
-              Nail Artistry by Dorothy Marchics
-            </p>
           </div>
           
           <nav className="flex flex-wrap justify-center gap-6">
@@ -53,7 +50,7 @@ export default function Footer() {
           </div>
 
           <p className="text-xs text-gray-600">
-            {new Date().getFullYear()} Nailed by Dorothy Marchics. All rights reserved.
+            {new Date().getFullYear()} NailedxDorothy. All rights reserved.
           </p>
         </div>
       </div>

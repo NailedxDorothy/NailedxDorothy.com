@@ -52,14 +52,14 @@ export default function Contact({ onBookNow }: ContactProps) {
           className="inline-block rounded-full cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
           onClick={onBookNow}
           style={{
-            background: "linear-gradient(135deg, #d8d8d8 0%, #f0f0f0 20%, #ffffff 40%, #c8c8c8 60%, #b0b0b0 80%, #d8d8d8 100%)",
-            boxShadow: "0 4px 20px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(0,0,0,0.1)"
+            background: "#c0c0c0",
+            boxShadow: "0 4px 20px rgba(255,255,255,0.1)"
           }}
           data-testid="button-reserve-appointment"
         >
           <div className="py-3 px-10">
-            <p className="font-serif text-xs md:text-sm tracking-[0.2em] uppercase text-gray-700">
-              Reserve Your Appointment Below
+            <p className="font-serif text-xs md:text-sm tracking-[0.2em] uppercase text-white">
+              Reserve Your Appointment
             </p>
           </div>
         </div>

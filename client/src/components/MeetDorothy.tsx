@@ -18,8 +18,8 @@ export default function MeetDorothy() {
         <div 
           className="relative rounded-[50px] overflow-hidden py-10 px-6 md:px-10"
           style={{
-            background: "linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%)",
-            boxShadow: "0 0 0 4px transparent, inset 0 0 0 1px rgba(255,255,255,0.1)"
+            background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)",
+            boxShadow: "0 0 0 4px transparent, inset 0 0 0 1px rgba(255,255,255,0.3)"
           }}
         >
           <div 
@@ -34,16 +34,10 @@ export default function MeetDorothy() {
           />
           
           <div className="relative z-10">
-            <p className="text-center text-gray-400 text-xs tracking-[0.25em] uppercase mb-1 font-light">
+            <p className="text-center text-white text-xs tracking-[0.25em] uppercase mb-1 font-light">
               Meet Your Nail Artist
             </p>
-            <h2 className="font-serif text-3xl md:text-4xl text-center mb-8 font-bold"
-                style={{
-                  background: "linear-gradient(135deg, #d0d0d0 0%, #ffffff 30%, #e8e8e8 50%, #c0c0c0 70%, #b0b0b0 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text"
-                }}>
+            <h2 className="font-serif text-3xl md:text-4xl text-center mb-8 font-bold text-white">
               DOROTHY MARCHICS
             </h2>
             
@@ -68,7 +62,7 @@ export default function MeetDorothy() {
               </div>
               
               <div className="text-center md:text-left flex-1">
-                <p className="text-gray-300 text-sm leading-relaxed">
+                <p className="text-white text-sm leading-relaxed">
                   Welcome to my nail studio! I'm Dorothy Marchics, a passionate nail artist dedicated to transforming your nails into stunning works of art. With years of experience in the latest nail techniques including Luminary, Apres, and Acrylic applications, I pride myself on creating beautiful, long-lasting designs that express your unique style. Whether you're looking for elegant simplicity or bold artistic statements, I'm here to bring your nail vision to life.
                 </p>
               </div>
@@ -78,24 +72,26 @@ export default function MeetDorothy() {
               {serviceCategories.map((service, index) => (
                 <div key={index} className="flex flex-col items-center">
                   <div 
-                    className="w-14 h-14 md:w-20 md:h-20 rounded-full overflow-hidden relative mb-2"
+                    className="w-20 h-20 md:w-28 md:h-28 rounded-full overflow-hidden relative flex items-center justify-center"
                     style={{
                       background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
                       padding: "3px"
                     }}
                   >
-                    <div className="w-full h-full rounded-full overflow-hidden">
+                    <div className="w-full h-full rounded-full overflow-hidden relative">
                       <img 
                         src={service.image} 
                         alt={service.name}
                         className="w-full h-full object-cover"
                         data-testid={`img-service-${service.name.toLowerCase()}`}
                       />
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/40">
+                        <p className="text-white text-[8px] md:text-xs tracking-wider uppercase font-medium text-center px-1">
+                          {service.name}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                  <p className="text-gray-400 text-[9px] md:text-xs tracking-wider uppercase font-light">
-                    {service.name}
-                  </p>
                 </div>
               ))}
             </div>
