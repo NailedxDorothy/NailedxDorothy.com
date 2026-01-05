@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import dorothyHeroPhoto from "@assets/IMG_1808_1767600834524.jpeg";
+import dorothyHeroPhoto from "@assets/IMG_1808_1767604616110.jpeg";
 
 interface HeroProps {
   onBookNow?: () => void;
@@ -53,7 +53,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics - Nail Artist"
                 className="w-full h-full object-cover"
                 style={{ 
-                  objectPosition: "45% 10%",
+                  objectPosition: "center center",
                   maskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)",
                   WebkitMaskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)"
                 }}
