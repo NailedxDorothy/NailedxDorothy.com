@@ -2,52 +2,58 @@ import { SiInstagram, SiTiktok } from "react-icons/si";
 
 export default function Footer() {
   return (
-    <footer className="bg-pink-50 dark:bg-pink-950/20 border-t border-pink-200 dark:border-pink-800 py-12 px-6">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex flex-col items-center gap-6">
+    <footer 
+      className="py-10 px-6"
+      style={{ background: "linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%)" }}
+    >
+      <div className="max-w-4xl mx-auto">
+        <div className="flex flex-col items-center gap-4">
           <div className="text-center">
-            <span className="font-serif text-2xl font-semibold text-foreground tracking-wider">
-              NAILED BY DOROTHY
+            <span className="font-serif text-xl tracking-wider"
+                  style={{
+                    background: "linear-gradient(135deg, #d0d0d0 0%, #ffffff 30%, #e8e8e8 50%, #c0c0c0 70%, #b0b0b0 100%)",
+                    WebkitBackgroundClip: "text",
+                    WebkitTextFillColor: "transparent",
+                    backgroundClip: "text"
+                  }}>
+              NAILED BY DOROTHY MARCHICS
             </span>
-            <p className="text-sm text-muted-foreground italic mt-1">
-              Nail Artistry by Dorothy
+            <p className="text-xs text-gray-500 italic mt-1">
+              Nail Artistry by Dorothy Marchics
             </p>
           </div>
           
           <nav className="flex flex-wrap justify-center gap-6">
-            <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide">
+            <a href="#about" className="text-gray-500 hover:text-gray-300 transition-colors text-xs uppercase tracking-wider">
               About
             </a>
-            <a href="#work" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide">
-              Work
-            </a>
-            <a href="#booking" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide">
-              Book
-            </a>
-            <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide">
+            <a href="#contact" className="text-gray-500 hover:text-gray-300 transition-colors text-xs uppercase tracking-wider">
               Contact
+            </a>
+            <a href="#booking" className="text-gray-500 hover:text-gray-300 transition-colors text-xs uppercase tracking-wider">
+              Book
             </a>
           </nav>
 
           <div className="flex items-center gap-6">
             <a 
               href="#" 
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-gray-500 hover:text-gray-300 transition-colors"
               aria-label="Instagram"
             >
-              <SiInstagram className="w-5 h-5" />
+              <SiInstagram className="w-4 h-4" />
             </a>
             <a 
               href="#" 
-              className="text-muted-foreground hover:text-foreground transition-colors"
+              className="text-gray-500 hover:text-gray-300 transition-colors"
               aria-label="TikTok"
             >
-              <SiTiktok className="w-5 h-5" />
+              <SiTiktok className="w-4 h-4" />
             </a>
           </div>
 
-          <p className="text-sm text-muted-foreground">
-            {new Date().getFullYear()} Nailed by Dorothy. All rights reserved.
+          <p className="text-xs text-gray-600">
+            {new Date().getFullYear()} Nailed by Dorothy Marchics. All rights reserved.
           </p>
         </div>
       </div>

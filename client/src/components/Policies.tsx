@@ -35,46 +35,56 @@ const policies = [
 
 export default function Policies() {
   return (
-    <section className="py-20 px-6 bg-pink-100 dark:bg-pink-950/30">
-      <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-16">
-          <div className="inline-block bg-gradient-to-r from-gray-300 via-gray-200 to-gray-300 dark:from-gray-600 dark:via-gray-500 dark:to-gray-600 px-12 py-4 rounded-full mb-8">
-            <p className="font-serif text-xl tracking-widest text-gray-700 dark:text-gray-200">
-              NAILED BY DOROTHY
+    <section className="py-16 px-6" style={{ background: "linear-gradient(to bottom, #fdf8f9 0%, #fff 100%)" }}>
+      <div className="max-w-5xl mx-auto">
+        <div className="text-center mb-12">
+          <div 
+            className="inline-block px-10 py-3 rounded-full mb-8"
+            style={{
+              background: "linear-gradient(135deg, #d8d8d8 0%, #f0f0f0 20%, #ffffff 40%, #c8c8c8 60%, #b0b0b0 80%, #d8d8d8 100%)",
+              boxShadow: "0 2px 10px rgba(0,0,0,0.05)"
+            }}
+          >
+            <p className="font-serif text-lg tracking-[0.15em] text-gray-700 font-medium">
+              NAILED BY DOROTHY MARCHICS
             </p>
-            <p className="text-sm text-gray-600 dark:text-gray-300 italic">
-              Nail Artistry by Dorothy
+            <p className="text-xs text-gray-500 italic mt-1">
+              Nail Artistry by Dorothy Marchics
             </p>
           </div>
-          <p className="text-sm text-muted-foreground">MON-FRI 9AM-9PM | 123-456-7890</p>
         </div>
         
-        <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground text-center mb-4">
+        <h2 className="font-serif text-4xl md:text-5xl font-bold text-gray-800 text-center mb-4">
           POLICIES
         </h2>
-        <div className="w-32 h-1 bg-gradient-to-r from-gray-300 via-gray-400 to-gray-300 mx-auto mb-12" />
+        <div 
+          className="w-24 h-1 mx-auto mb-12"
+          style={{
+            background: "linear-gradient(90deg, #c0c0c0 0%, #e0e0e0 50%, #c0c0c0 100%)"
+          }}
+        />
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
           {policies.map((policy, index) => (
             <div 
               key={index}
-              className="text-center p-6"
+              className="text-center p-4"
             >
-              <policy.icon className="w-8 h-8 mx-auto mb-4 text-gray-500" />
-              <h3 className="font-serif text-lg font-semibold text-foreground mb-3">
+              <policy.icon className="w-6 h-6 mx-auto mb-3 text-gray-400" strokeWidth={1.5} />
+              <h3 className="font-serif text-sm font-semibold text-gray-700 mb-2 tracking-wider">
                 {policy.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs text-gray-500 leading-relaxed">
                 {policy.description}
               </p>
             </div>
           ))}
         </div>
         
-        <div className="text-center mt-16 pt-8 border-t border-gray-300/50">
-          <p className="font-serif text-lg text-foreground mb-2">NAILED BY DOROTHY</p>
-          <p className="text-sm text-muted-foreground italic">Nail Artistry by Dorothy</p>
-          <p className="text-xs text-muted-foreground mt-2">MON-FRI 9AM-9PM | 123-456-7890</p>
+        <div className="text-center mt-12 pt-8 border-t border-gray-200">
+          <p className="font-serif text-base text-gray-700 tracking-wider">NAILED BY DOROTHY MARCHICS</p>
+          <p className="text-xs text-gray-500 italic mt-1">Nail Artistry by Dorothy Marchics</p>
+          <p className="text-xs text-gray-400 mt-2">MON-FRI 9AM-9PM | 123-456-7890</p>
         </div>
       </div>
     </section>

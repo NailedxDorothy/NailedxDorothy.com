@@ -3,7 +3,6 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MeetDorothy from "@/components/MeetDorothy";
-import DorothysWork from "@/components/DorothysWork";
 import BookingForm from "@/components/BookingForm";
 import Contact from "@/components/Contact";
 import Policies from "@/components/Policies";
@@ -119,17 +118,14 @@ export default function Home() {
       <section id="about">
         <MeetDorothy />
       </section>
-      <section id="work">
-        <DorothysWork />
+      <section id="contact">
+        <Contact onBookNow={scrollToBooking} />
       </section>
       <BookingForm 
         bookedSlots={bookedSlots}
         blockedDates={blockedDates}
         onBookingComplete={handleBookingComplete}
       />
-      <section id="contact">
-        <Contact />
-      </section>
       <Policies />
       <Footer />
     </div>

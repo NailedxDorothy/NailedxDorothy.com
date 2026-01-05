@@ -238,7 +238,7 @@ export default function BookingForm({
               </div>
               <h2 className="font-serif text-2xl font-bold text-foreground mb-4">Appointment Confirmed!</h2>
               <p className="text-muted-foreground mb-6">
-                Thank you for booking with Dorothy. You'll receive a confirmation shortly.
+                Thank you for booking with Dorothy Marchics. You'll receive a confirmation shortly.
               </p>
               <div className="bg-pink-50 dark:bg-pink-900/20 rounded-lg p-4 text-left space-y-2">
                 <p><span className="font-medium">Date:</span> {confirmedBooking ? new Date(confirmedBooking.date).toLocaleDateString() : ''}</p>

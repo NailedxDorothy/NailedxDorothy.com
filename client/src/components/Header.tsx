@@ -12,27 +12,24 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-50 bg-transparent">
+    <header className="absolute top-0 left-0 right-0 z-50">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-serif text-xl font-semibold text-foreground tracking-wider">
-              NAILED BY DOROTHY
+            <span className="font-serif text-lg md:text-xl font-semibold text-gray-700 tracking-wider">
+              NAILED BY DOROTHY MARCHICS
             </span>
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#about" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-about">
+            <a href="#about" className="text-gray-500 hover:text-gray-700 transition-colors text-xs uppercase tracking-widest" data-testid="link-about">
               About
             </a>
-            <a href="#work" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-work">
-              Work
-            </a>
-            <a href="#booking" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-booking">
-              Book
-            </a>
-            <a href="#contact" className="text-muted-foreground hover:text-foreground transition-colors text-sm uppercase tracking-wide" data-testid="link-contact">
+            <a href="#contact" className="text-gray-500 hover:text-gray-700 transition-colors text-xs uppercase tracking-widest" data-testid="link-contact">
               Contact
+            </a>
+            <a href="#booking" className="text-gray-500 hover:text-gray-700 transition-colors text-xs uppercase tracking-widest" data-testid="link-booking">
+              Book
             </a>
           </nav>
 
@@ -42,7 +39,12 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
                 Admin
               </Button>
             )}
-            <Button size="sm" onClick={onBookNow} data-testid="button-book-now">
+            <Button 
+              size="sm" 
+              onClick={onBookNow} 
+              data-testid="button-book-now"
+              className="bg-gray-800 hover:bg-gray-700 text-white"
+            >
               Book Now
             </Button>
           </div>
@@ -59,25 +61,22 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden pt-4 pb-2 space-y-3 bg-background/95 backdrop-blur rounded-lg mt-2 p-4">
-            <a href="#about" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-about-mobile">
+          <div className="md:hidden pt-4 pb-2 space-y-3 bg-white/95 backdrop-blur rounded-lg mt-2 p-4 shadow-lg">
+            <a href="#about" className="block py-2 text-gray-600 hover:text-gray-800 text-sm" data-testid="link-about-mobile">
               About
             </a>
-            <a href="#work" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-work-mobile">
-              Work
-            </a>
-            <a href="#booking" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-booking-mobile">
-              Book
-            </a>
-            <a href="#contact" className="block py-2 text-muted-foreground hover:text-foreground" data-testid="link-contact-mobile">
+            <a href="#contact" className="block py-2 text-gray-600 hover:text-gray-800 text-sm" data-testid="link-contact-mobile">
               Contact
+            </a>
+            <a href="#booking" className="block py-2 text-gray-600 hover:text-gray-800 text-sm" data-testid="link-booking-mobile">
+              Book
             </a>
             {isAdmin && (
               <Button variant="outline" className="w-full" onClick={onAdminClick} data-testid="button-admin-mobile">
                 Admin Dashboard
               </Button>
             )}
-            <Button className="w-full mt-2" onClick={onBookNow} data-testid="button-book-now-mobile">
+            <Button className="w-full mt-2 bg-gray-800 hover:bg-gray-700" onClick={onBookNow} data-testid="button-book-now-mobile">
               Book Now
             </Button>
           </div>

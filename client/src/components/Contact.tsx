@@ -1,50 +1,67 @@
-import { Phone, MapPin, Mail, Clock } from "lucide-react";
+import { Phone, MapPin, Mail } from "lucide-react";
 import { SiInstagram, SiTiktok } from "react-icons/si";
 
-export default function Contact() {
+interface ContactProps {
+  onBookNow?: () => void;
+}
+
+export default function Contact({ onBookNow }: ContactProps) {
   return (
-    <section className="py-20 px-6 bg-pink-200 dark:bg-pink-900/40">
-      <div className="max-w-4xl mx-auto text-center">
-        <h2 className="font-serif text-4xl md:text-5xl font-bold text-foreground mb-12">
+    <section 
+      className="py-16 px-6 relative"
+      style={{
+        background: "linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%)"
+      }}
+    >
+      <div className="max-w-4xl mx-auto text-center relative z-10">
+        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-12"
+            style={{
+              background: "linear-gradient(135deg, #d0d0d0 0%, #ffffff 30%, #e8e8e8 50%, #c0c0c0 70%, #b0b0b0 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text"
+            }}>
           CONTACT
         </h2>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          <div className="flex items-center justify-center gap-3">
-            <Phone className="w-5 h-5 text-gray-500" />
-            <span className="text-foreground">123-456-7890</span>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+          <div className="flex flex-col items-center gap-2">
+            <Phone className="w-5 h-5 text-gray-400" />
+            <span className="text-gray-300 text-sm">123-456-7890</span>
           </div>
-          <div className="flex items-center justify-center gap-3">
-            <Mail className="w-5 h-5 text-gray-500" />
-            <span className="text-foreground">info@nailedbydorothy.com</span>
+          <div className="flex flex-col items-center gap-2">
+            <Mail className="w-5 h-5 text-gray-400" />
+            <span className="text-gray-300 text-sm">info@dorothy.com</span>
           </div>
-          <div className="flex items-center justify-center gap-3">
-            <MapPin className="w-5 h-5 text-gray-500" />
-            <span className="text-foreground">Los Angeles, CA</span>
+          <div className="flex flex-col items-center gap-2">
+            <SiInstagram className="w-5 h-5 text-gray-400" />
+            <span className="text-gray-300 text-sm">@nailedbydorothy</span>
           </div>
-          <div className="flex items-center justify-center gap-3">
-            <Clock className="w-5 h-5 text-gray-500" />
-            <span className="text-foreground">Mon-Fri 9AM-9PM</span>
+          <div className="flex flex-col items-center gap-2">
+            <SiTiktok className="w-5 h-5 text-gray-400" />
+            <span className="text-gray-300 text-sm">@nailedbydorothy</span>
           </div>
         </div>
         
-        <div className="flex items-center justify-center gap-6 mb-12">
-          <a 
-            href="#" 
-            className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="link-instagram"
-          >
-            <SiInstagram className="w-5 h-5" />
-            <span>@nailedbydorothy</span>
-          </a>
-          <a 
-            href="#" 
-            className="flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors"
-            data-testid="link-tiktok"
-          >
-            <SiTiktok className="w-5 h-5" />
-            <span>@nailedbydorothy</span>
-          </a>
+        <div className="flex items-center justify-center gap-2 mb-10 text-gray-400 text-sm">
+          <MapPin className="w-4 h-4" />
+          <span>Los Angeles, CA</span>
+        </div>
+        
+        <div 
+          className="inline-block rounded-full cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
+          onClick={onBookNow}
+          style={{
+            background: "linear-gradient(135deg, #d8d8d8 0%, #f0f0f0 20%, #ffffff 40%, #c8c8c8 60%, #b0b0b0 80%, #d8d8d8 100%)",
+            boxShadow: "0 4px 20px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(0,0,0,0.1)"
+          }}
+          data-testid="button-reserve-appointment"
+        >
+          <div className="py-3 px-10">
+            <p className="font-serif text-xs md:text-sm tracking-[0.2em] uppercase text-gray-700">
+              Reserve Your Appointment Below
+            </p>
+          </div>
         </div>
       </div>
     </section>
