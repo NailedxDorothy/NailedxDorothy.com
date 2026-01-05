@@ -53,7 +53,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics - Nail Artist"
                 className="w-full h-full object-cover"
                 style={{ 
-                  objectPosition: "center 20%",
+                  objectPosition: "60% 20%",
                   maskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)",
                   WebkitMaskImage: "radial-gradient(ellipse 100% 100% at center, black 80%, transparent 100%)"
                 }}
