@@ -118,15 +118,15 @@ export default function Home() {
       <section id="about">
         <MeetDorothy />
       </section>
-      <section id="contact">
-        <Contact onBookNow={scrollToBooking} />
-      </section>
+      <Policies />
       <BookingForm 
         bookedSlots={bookedSlots}
         blockedDates={blockedDates}
         onBookingComplete={handleBookingComplete}
       />
-      <Policies />
+      <section id="contact">
+        <Contact onBookNow={scrollToBooking} />
+      </section>
       <Footer />
     </div>
   );
