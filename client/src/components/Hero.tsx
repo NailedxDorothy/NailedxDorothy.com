@@ -32,7 +32,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           </p>
         </div>
         
-        <div className="relative w-[30rem] h-[28rem] md:w-[46rem] md:h-[34rem] mx-auto mt-4">
+        <div className="relative w-[90vw] max-w-[30rem] h-[24rem] md:max-w-[46rem] md:h-[38rem] mx-auto mt-4">
           <div 
             className="w-full h-full overflow-hidden"
             style={{
