@@ -37,6 +37,13 @@ export default function Hero({ onBookNow }: HeroProps) {
               boxShadow: "0 0 8px rgba(255,255,255,0.5)"
             }}
           />
+          <p className="text-white/90 text-sm md:text-base mt-3 italic"
+             style={{ 
+               fontFamily: "'Georgia', 'Times New Roman', cursive",
+               textShadow: "0 1px 3px rgba(0,0,0,0.2)"
+             }}>
+            Nails made with true love
+          </p>
         </div>
         
         <div className="relative w-screen -mx-6 mt-4">
