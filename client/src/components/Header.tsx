@@ -16,25 +16,22 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-serif text-sm md:text-base tracking-wider drop-shadow-md"
+            <span className="font-serif text-sm md:text-base tracking-wider font-semibold text-white drop-shadow-lg"
                   style={{
-                    background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 20%, #ffffff 40%, #d0d0d0 60%, #ffffff 80%, #c0c0c0 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text"
+                    textShadow: "0 2px 4px rgba(0,0,0,0.3)"
                   }}>
               Dorothy Marchics Your Trusted Artist
             </span>
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#about" className="text-gray-500 hover:text-gray-700 transition-colors text-xs uppercase tracking-widest" data-testid="link-about">
+            <a href="#about" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-widest" data-testid="link-about">
               About
             </a>
-            <a href="#contact" className="text-gray-500 hover:text-gray-700 transition-colors text-xs uppercase tracking-widest" data-testid="link-contact">
+            <a href="#contact" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-widest" data-testid="link-contact">
               Contact
             </a>
-            <a href="#booking" className="text-gray-500 hover:text-gray-700 transition-colors text-xs uppercase tracking-widest" data-testid="link-booking">
+            <a href="#booking" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-widest" data-testid="link-booking">
               Book
             </a>
           </nav>
@@ -49,7 +46,10 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
               size="sm" 
               onClick={onBookNow} 
               data-testid="button-book-now"
-              className="bg-gray-800 hover:bg-gray-700 text-white"
+              style={{
+                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+              }}
+              className="text-gray-800 font-semibold"
             >
               Book Now
             </Button>

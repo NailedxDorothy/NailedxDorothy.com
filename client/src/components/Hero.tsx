@@ -14,7 +14,7 @@ export default function Hero({ onBookNow }: HeroProps) {
       />
       
       <div className="relative z-10 flex flex-col items-center justify-start pt-24 pb-8 px-6 min-h-screen" 
-           style={{ background: "linear-gradient(to bottom, #fdf8f9 0%, #fff 50%, #fdf8f9 100%)" }}>
+           style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
         
         <div className="text-center mb-6">
           <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider"
