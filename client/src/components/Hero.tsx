@@ -28,17 +28,33 @@ export default function Hero({ onBookNow }: HeroProps) {
           </h1>
         </div>
         
-        <div className="relative w-full max-w-sm mx-auto mt-4">
-          <img 
-            src={dorothyHeroPhoto} 
-            alt="Dorothy Marchics - Nail Artist"
-            className="w-full h-auto object-cover"
-            style={{ 
-              maskImage: "linear-gradient(to bottom, black 70%, transparent 100%)",
-              WebkitMaskImage: "linear-gradient(to bottom, black 70%, transparent 100%)"
+        <div className="relative w-72 h-80 md:w-80 md:h-96 mx-auto mt-4">
+          <div 
+            className="w-full h-full overflow-hidden"
+            style={{
+              borderRadius: "50% 50% 45% 45% / 40% 40% 55% 55%",
+              background: "linear-gradient(135deg, #e0e0e0 0%, #f8f8f8 25%, #d0d0d0 50%, #b8b8b8 75%, #c8c8c8 100%)",
+              padding: "4px"
             }}
-            data-testid="img-dorothy-hero"
-          />
+          >
+            <div 
+              className="w-full h-full overflow-hidden"
+              style={{
+                borderRadius: "50% 50% 45% 45% / 40% 40% 55% 55%"
+              }}
+            >
+              <img 
+                src={dorothyHeroPhoto} 
+                alt="Dorothy Marchics - Nail Artist"
+                className="w-full h-full object-cover object-top"
+                style={{ 
+                  maskImage: "radial-gradient(ellipse 100% 100% at center, black 70%, transparent 100%)",
+                  WebkitMaskImage: "radial-gradient(ellipse 100% 100% at center, black 70%, transparent 100%)"
+                }}
+                data-testid="img-dorothy-hero"
+              />
+            </div>
+          </div>
         </div>
         
         <div className="relative z-20 -mt-16 w-full max-w-2xl mx-auto">
