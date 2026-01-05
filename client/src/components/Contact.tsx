@@ -10,40 +10,34 @@ export default function Contact({ onBookNow }: ContactProps) {
     <section 
       className="py-16 px-6 relative"
       style={{
-        background: "linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%)"
+        background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)"
       }}
     >
       <div className="max-w-4xl mx-auto text-center relative z-10">
-        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-12"
-            style={{
-              background: "linear-gradient(135deg, #d0d0d0 0%, #ffffff 30%, #e8e8e8 50%, #c0c0c0 70%, #b0b0b0 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text"
-            }}>
+        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-12 text-white">
           CONTACT
         </h2>
         
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
           <div className="flex flex-col items-center gap-2">
-            <Phone className="w-5 h-5 text-gray-400" />
-            <span className="text-gray-300 text-sm">123-456-7890</span>
+            <Phone className="w-5 h-5 text-white" />
+            <span className="text-white text-sm">123-456-7890</span>
           </div>
           <div className="flex flex-col items-center gap-2">
-            <Mail className="w-5 h-5 text-gray-400" />
-            <span className="text-gray-300 text-sm">info@dorothy.com</span>
+            <Mail className="w-5 h-5 text-white" />
+            <span className="text-white text-sm">info@dorothy.com</span>
           </div>
           <div className="flex flex-col items-center gap-2">
-            <SiInstagram className="w-5 h-5 text-gray-400" />
-            <span className="text-gray-300 text-sm">@nailedbydorothy</span>
+            <SiInstagram className="w-5 h-5 text-white" />
+            <span className="text-white text-sm">@nailedbydorothy</span>
           </div>
           <div className="flex flex-col items-center gap-2">
-            <SiTiktok className="w-5 h-5 text-gray-400" />
-            <span className="text-gray-300 text-sm">@nailedbydorothy</span>
+            <SiTiktok className="w-5 h-5 text-white" />
+            <span className="text-white text-sm">@nailedbydorothy</span>
           </div>
         </div>
         
-        <div className="flex items-center justify-center gap-2 mb-10 text-gray-400 text-sm">
+        <div className="flex items-center justify-center gap-2 mb-10 text-white text-sm">
           <MapPin className="w-4 h-4" />
           <span>Los Angeles, CA</span>
         </div>
