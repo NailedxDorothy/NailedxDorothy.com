@@ -16,9 +16,6 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <span className="font-serif text-lg md:text-xl font-semibold text-gray-700 tracking-wider">
-              NailedxDorothy
-            </span>
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
