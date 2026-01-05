@@ -52,7 +52,7 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden"
+            className="md:hidden text-white hover:text-white/70"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
