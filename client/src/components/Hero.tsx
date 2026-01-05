@@ -23,6 +23,13 @@ export default function Hero({ onBookNow }: HeroProps) {
               }}>
             NailedxDorothy
           </h1>
+          <p className="text-white/90 text-sm md:text-base mt-2 italic"
+             style={{ 
+               fontFamily: "'Georgia', 'Times New Roman', cursive",
+               textShadow: "0 1px 3px rgba(0,0,0,0.2)"
+             }}>
+            Dorothy Marchics Your Trusted Artist
+          </p>
         </div>
         
         <div className="relative w-80 h-96 md:w-96 md:h-[28rem] mx-auto mt-4">
