@@ -1,5 +1,5 @@
-import { Phone, MapPin, Mail } from "lucide-react";
-import { SiInstagram, SiTiktok } from "react-icons/si";
+import { Phone, MapPin } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
 
 interface ContactProps {
   onBookNow?: () => void;
@@ -25,22 +25,14 @@ export default function Contact({ onBookNow }: ContactProps) {
           }}
         />
         
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-10">
+        <div className="flex justify-center gap-12 mb-10">
           <div className="flex flex-col items-center gap-2">
             <Phone className="w-5 h-5 text-white" />
-            <span className="text-white text-sm">123-456-7890</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <Mail className="w-5 h-5 text-white" />
-            <span className="text-white text-sm">info@dorothy.com</span>
+            <span className="text-white text-sm">786-580-0250</span>
           </div>
           <div className="flex flex-col items-center gap-2">
             <SiInstagram className="w-5 h-5 text-white" />
-            <span className="text-white text-sm">@nailedbydorothy</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <SiTiktok className="w-5 h-5 text-white" />
-            <span className="text-white text-sm">@nailedbydorothy</span>
+            <span className="text-white text-sm">@NailedxDorothy</span>
           </div>
         </div>
         
