@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
+import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import MeetDorothy from "@/components/MeetDorothy";
-import BookingForm from "@/components/BookingForm";
 import Contact from "@/components/Contact";
 import Policies from "@/components/Policies";
 import AdminDashboard from "@/components/AdminDashboard";
@@ -13,6 +13,7 @@ import type { Appointment, BlockedSlot } from "@shared/schema";
 
 export default function Home() {
   const [showAdmin, setShowAdmin] = useState(false);
+  const [, setLocation] = useLocation();
 
   const { data: appointments = [] } = useQuery<Appointment[]>({
     queryKey: ["/api/appointments"],
@@ -50,10 +51,6 @@ export default function Home() {
     },
   });
 
-  const handleBookingComplete = () => {
-    queryClient.invalidateQueries({ queryKey: ["/api/appointments"] });
-  };
-
   const handleBlockSlot = (date: string, time: string) => {
     blockSlotMutation.mutate({ date, time });
   };
@@ -66,8 +63,8 @@ export default function Home() {
     deleteAppointmentMutation.mutate(id);
   };
 
-  const scrollToBooking = () => {
-    document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+  const goToBooking = () => {
+    setLocation('/booking');
   };
 
   if (showAdmin) {
@@ -96,36 +93,20 @@ export default function Home() {
     );
   }
 
-  const bookedSlots = appointments.map(a => ({ date: a.date, time: a.time }));
-  
-  const allBlockedSlots = blockedSlots.map(s => ({ date: s.date, time: s.time }));
-  const uniqueDates = Array.from(new Set(allBlockedSlots.map(s => s.date)));
-  const blockedDates = uniqueDates
-    .filter(date => {
-      const slotsForDate = allBlockedSlots.filter(s => s.date === date);
-      return slotsForDate.length >= 7;
-    })
-    .map(date => new Date(date));
-
   return (
     <div className="min-h-screen bg-background">
       <Header 
-        onBookNow={scrollToBooking} 
+        onBookNow={goToBooking} 
         onAdminClick={() => setShowAdmin(true)}
         isAdmin={true}
       />
-      <Hero onBookNow={scrollToBooking} />
+      <Hero onBookNow={goToBooking} />
       <section id="about">
         <MeetDorothy />
       </section>
       <Policies />
-      <BookingForm 
-        bookedSlots={bookedSlots}
-        blockedDates={blockedDates}
-        onBookingComplete={handleBookingComplete}
-      />
       <section id="contact">
-        <Contact onBookNow={scrollToBooking} />
+        <Contact onBookNow={goToBooking} />
       </section>
       <Footer />
     </div>
