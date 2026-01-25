@@ -1,3 +1,6 @@
+import studioPhoto from "@assets/IMG_2535_1769306325923.jpeg";
+import clientPhoto from "@assets/IMG_2536_1769306325923.jpeg";
+
 interface TagUsProps {
   onBookNow?: () => void;
 }
@@ -12,25 +15,27 @@ export default function TagUs({ onBookNow }: TagUsProps) {
               className="w-32 h-56 rounded-3xl overflow-hidden shadow-xl transform -rotate-6"
               style={{ 
                 background: "#1a1a1a",
-                border: "3px solid",
-                borderImage: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 50%, #a8a8a8 100%) 1"
+                border: "4px solid #333"
               }}
             >
-              <div className="w-full h-full flex items-center justify-center">
-                <p className="text-white/30 text-xs text-center px-2">Client Photo</p>
-              </div>
+              <img 
+                src={clientPhoto} 
+                alt="Client selfie"
+                className="w-full h-full object-cover"
+              />
             </div>
             <div 
               className="absolute top-4 left-16 w-32 h-56 rounded-3xl overflow-hidden shadow-xl transform rotate-6"
               style={{ 
                 background: "#1a1a1a",
-                border: "3px solid",
-                borderImage: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 50%, #a8a8a8 100%) 1"
+                border: "4px solid #333"
               }}
             >
-              <div className="w-full h-full flex items-center justify-center">
-                <p className="text-white/30 text-xs text-center px-2">Studio Photo</p>
-              </div>
+              <img 
+                src={studioPhoto} 
+                alt="Studio work"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
           
