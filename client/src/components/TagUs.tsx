@@ -5,46 +5,58 @@ interface TagUsProps {
   onBookNow?: () => void;
 }
 
+function PhoneMockup({ image, alt, rotate, style }: { image: string; alt: string; rotate: string; style?: React.CSSProperties }) {
+  return (
+    <div 
+      className={`w-32 h-64 rounded-[3rem] overflow-hidden shadow-2xl transform ${rotate}`}
+      style={{ 
+        background: "linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%)",
+        padding: "4px",
+        boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1)"
+      }}
+    >
+      <div 
+        className="w-full h-full rounded-[2.75rem] overflow-hidden relative"
+        style={{ background: "#000" }}
+      >
+        <div className="absolute top-2 left-1/2 transform -translate-x-1/2 z-20 w-20 h-6 bg-black rounded-full flex items-center justify-center">
+          <div className="w-3 h-3 rounded-full bg-[#1a1a1a] mr-2" />
+          <div className="w-2 h-2 rounded-full bg-[#2a2a2a]" />
+        </div>
+        
+        <img 
+          src={image} 
+          alt={alt}
+          className="w-full h-full object-cover"
+          style={style}
+        />
+        
+        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-white/30 rounded-full" />
+      </div>
+    </div>
+  );
+}
+
 export default function TagUs({ onBookNow }: TagUsProps) {
   return (
     <section className="py-16 px-6" style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col md:flex-row items-center gap-8">
-          <div className="flex-shrink-0 relative h-64 w-56">
-            <div 
-              className="absolute left-0 bottom-0 w-28 h-56 rounded-[2rem] overflow-hidden shadow-2xl transform -rotate-6"
-              style={{ 
-                background: "#1a1a1a",
-                border: "6px solid #2a2a2a",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.4), inset 0 0 0 2px #3a3a3a"
-              }}
-            >
-              <div className="w-full h-full overflow-hidden rounded-[1.5rem]">
-                <img 
-                  src={clientPhoto} 
-                  alt="Client selfie"
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-[#1a1a1a] rounded-full" />
+          <div className="flex-shrink-0 relative h-72 w-64">
+            <div className="absolute left-0 bottom-0">
+              <PhoneMockup 
+                image={clientPhoto} 
+                alt="Client selfie" 
+                rotate="-rotate-6"
+              />
             </div>
-            <div 
-              className="absolute right-0 top-0 w-28 h-56 rounded-[2rem] overflow-hidden shadow-2xl transform rotate-6"
-              style={{ 
-                background: "#1a1a1a",
-                border: "6px solid #2a2a2a",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.4), inset 0 0 0 2px #3a3a3a"
-              }}
-            >
-              <div className="w-full h-full overflow-hidden rounded-[1.5rem]">
-                <img 
-                  src={studioPhoto} 
-                  alt="Studio work"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 30%" }}
-                />
-              </div>
-              <div className="absolute top-2 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-[#1a1a1a] rounded-full" />
+            <div className="absolute right-0 top-0">
+              <PhoneMockup 
+                image={studioPhoto} 
+                alt="Studio work" 
+                rotate="rotate-6"
+                style={{ objectPosition: "center 20%" }}
+              />
             </div>
           </div>
           
