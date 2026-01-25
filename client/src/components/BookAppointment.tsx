@@ -50,9 +50,17 @@ export default function BookAppointment() {
                 />
               </div>
             </div>
-            <p className="text-center text-white font-serif text-lg tracking-wider mt-4">
-              MANICURE
-            </p>
+            <div 
+              className="mt-4 py-2 px-4 text-center"
+              style={{
+                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                boxShadow: "0 2px 8px rgba(192, 192, 192, 0.4)"
+              }}
+            >
+              <p className="font-serif text-lg tracking-wider" style={{ color: "#d4a5c4" }}>
+                MANICURE
+              </p>
+            </div>
           </div>
           
           <div 
@@ -76,9 +84,17 @@ export default function BookAppointment() {
                 />
               </div>
             </div>
-            <p className="text-center text-white font-serif text-lg tracking-wider mt-4">
-              PEDICURE
-            </p>
+            <div 
+              className="mt-4 py-2 px-4 text-center"
+              style={{
+                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                boxShadow: "0 2px 8px rgba(192, 192, 192, 0.4)"
+              }}
+            >
+              <p className="font-serif text-lg tracking-wider" style={{ color: "#d4a5c4" }}>
+                PEDICURE
+              </p>
+            </div>
           </div>
         </div>
       </div>
