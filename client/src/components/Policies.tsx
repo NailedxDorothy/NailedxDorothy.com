@@ -41,8 +41,8 @@ export default function Policies() {
     <section className="py-16 px-6" style={{ background: "#fdf8f9" }}>
       <div className="max-w-5xl mx-auto">
         <div className="text-center mb-12">
-          <h2 className="font-serif text-4xl md:text-5xl tracking-wide mb-2">
-            <span style={{ color: "#b8967a" }}>BOOKING </span>
+          <h2 className="text-4xl md:text-5xl tracking-wide mb-2">
+            <span className="italic" style={{ color: "#c9a87a", fontFamily: "'Georgia', 'Times New Roman', cursive" }}>Booking </span>
             <span className="italic" style={{ color: "#c9a87a", fontFamily: "'Georgia', 'Times New Roman', cursive" }}>Policies</span>
           </h2>
         </div>

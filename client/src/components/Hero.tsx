@@ -25,34 +25,32 @@ export default function Hero({ onBookNow }: HeroProps) {
             </p>
           </div>
           
-          <div className="relative flex-shrink-0">
-            <div className="relative">
-              <div 
-                className="w-48 h-64 md:w-56 md:h-72 overflow-hidden transform rotate-6 shadow-lg"
-                style={{
-                  border: "8px solid #c9b99a"
-                }}
-              >
-                <img 
-                  src={dorothyHeroPhoto} 
-                  alt="Dorothy at work"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 15%" }}
-                />
-              </div>
-              <div 
-                className="absolute -bottom-8 -left-12 w-44 h-56 md:w-52 md:h-64 overflow-hidden transform -rotate-6 shadow-lg"
-                style={{
-                  border: "8px solid #c9b99a"
-                }}
-              >
-                <img 
-                  src={dorothyProfile} 
-                  alt="Dorothy Marchics"
-                  className="w-full h-full object-cover"
-                  style={{ objectPosition: "center 20%" }}
-                />
-              </div>
+          <div className="relative flex-shrink-0 h-72 w-64 md:w-80">
+            <div 
+              className="absolute top-0 right-0 w-36 h-48 md:w-40 md:h-52 overflow-hidden transform rotate-12 shadow-lg z-10"
+              style={{
+                border: "6px solid #c9b99a"
+              }}
+            >
+              <img 
+                src={dorothyHeroPhoto} 
+                alt="Dorothy at work"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: "center 15%" }}
+              />
+            </div>
+            <div 
+              className="absolute bottom-0 left-0 w-36 h-48 md:w-40 md:h-52 overflow-hidden transform -rotate-12 shadow-lg"
+              style={{
+                border: "6px solid #c9b99a"
+              }}
+            >
+              <img 
+                src={dorothyProfile} 
+                alt="Dorothy Marchics"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: "center 20%" }}
+              />
             </div>
           </div>
         </div>
