@@ -8,6 +8,7 @@ import MeetDorothy from "@/components/MeetDorothy";
 import PrepareAppointment from "@/components/PrepareAppointment";
 import NailArtLevels from "@/components/NailArtLevels";
 import TagUs from "@/components/TagUs";
+import BookAppointment from "@/components/BookAppointment";
 import Contact from "@/components/Contact";
 import AdminDashboard from "@/components/AdminDashboard";
 import Footer from "@/components/Footer";
@@ -111,6 +112,7 @@ export default function Home() {
       <PrepareAppointment />
       <NailArtLevels />
       <TagUs onBookNow={goToBooking} />
+      <BookAppointment />
       <section id="contact">
         <Contact onBookNow={goToBooking} />
       </section>
