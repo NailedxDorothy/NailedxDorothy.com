@@ -79,7 +79,7 @@ export default function TagUs({ onBookNow }: TagUsProps) {
                 image={studioPhoto} 
                 alt="Studio work" 
                 rotate="rotate-6"
-                style={{ objectPosition: "center 10%" }}
+                style={{ objectPosition: "center 0%", objectFit: "cover", transform: "scale(0.85)", transformOrigin: "center top" }}
               />
             </div>
           </div>
