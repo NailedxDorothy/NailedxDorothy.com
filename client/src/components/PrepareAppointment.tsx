@@ -2,7 +2,6 @@ const rules = [
   "NO EXTRA GUESTS",
   "NO KIDS",
   "NO PETS",
-  "NAIL ART IS REQUIRED",
   "BOOK YOUR SOAK OFF IF NEEDED"
 ];
 
