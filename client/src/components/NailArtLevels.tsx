@@ -28,7 +28,7 @@ const levels = [
 
 export default function NailArtLevels() {
   return (
-    <section className="py-16 px-6" style={{ background: "#fdf8f9" }}>
+    <section className="py-16 px-6" style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col gap-8">
           {levels.map((level, index) => (
@@ -36,33 +36,45 @@ export default function NailArtLevels() {
               key={index}
               className="relative"
               style={{
-                border: "1px solid #c9b99a",
-                background: "#fdfcfb"
+                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                padding: "3px"
               }}
             >
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#fdf8f9] px-4">
-                <h3 className="font-serif text-lg tracking-wider"
-                    style={{ color: "#b8967a" }}>
-                  NAIL ART LEVEL {level.level}
-                </h3>
-              </div>
-              
-              <div className="p-6 pt-8">
-                <div className="grid grid-cols-3 gap-4">
-                  {level.images.map((img, imgIndex) => (
-                    <div 
-                      key={imgIndex}
-                      className="aspect-square overflow-hidden"
-                      style={{ border: "1px solid #e8e0d8" }}
-                    >
-                      <img 
-                        src={img} 
-                        alt={`Nail art level ${level.level} example ${imgIndex + 1}`}
-                        className="w-full h-full object-cover"
-                        data-testid={`img-nail-level-${level.level}-${imgIndex}`}
-                      />
-                    </div>
-                  ))}
+              <div style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
+                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4"
+                     style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
+                  <h3 className="font-serif text-lg tracking-wider text-white"
+                      style={{ textShadow: "0 1px 4px rgba(0,0,0,0.2)" }}>
+                    NAIL ART LEVEL {level.level}
+                  </h3>
+                  <div 
+                    className="w-full h-[1px] mt-1"
+                    style={{
+                      background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)"
+                    }}
+                  />
+                </div>
+                
+                <div className="p-6 pt-8">
+                  <div className="grid grid-cols-3 gap-4">
+                    {level.images.map((img, imgIndex) => (
+                      <div 
+                        key={imgIndex}
+                        className="aspect-square overflow-hidden"
+                        style={{ 
+                          background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                          padding: "2px"
+                        }}
+                      >
+                        <img 
+                          src={img} 
+                          alt={`Nail art level ${level.level} example ${imgIndex + 1}`}
+                          className="w-full h-full object-cover"
+                          data-testid={`img-nail-level-${level.level}-${imgIndex}`}
+                        />
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

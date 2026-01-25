@@ -97,7 +97,7 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen" style={{ background: "#fdf8f9" }}>
+    <div className="min-h-screen" style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
       <Header 
         onBookNow={goToBooking} 
         onAdminClick={() => setShowAdmin(true)}

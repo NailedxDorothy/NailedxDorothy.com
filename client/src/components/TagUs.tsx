@@ -4,13 +4,17 @@ interface TagUsProps {
 
 export default function TagUs({ onBookNow }: TagUsProps) {
   return (
-    <section className="py-16 px-6" style={{ background: "#fdf8f9" }}>
+    <section className="py-16 px-6" style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col md:flex-row items-center gap-8">
           <div className="flex-shrink-0 relative">
             <div 
               className="w-32 h-56 rounded-3xl overflow-hidden shadow-xl transform -rotate-6"
-              style={{ background: "#1a1a1a" }}
+              style={{ 
+                background: "#1a1a1a",
+                border: "3px solid",
+                borderImage: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 50%, #a8a8a8 100%) 1"
+              }}
             >
               <div className="w-full h-full flex items-center justify-center">
                 <p className="text-white/30 text-xs text-center px-2">Client Photo</p>
@@ -18,7 +22,11 @@ export default function TagUs({ onBookNow }: TagUsProps) {
             </div>
             <div 
               className="absolute top-4 left-16 w-32 h-56 rounded-3xl overflow-hidden shadow-xl transform rotate-6"
-              style={{ background: "#1a1a1a" }}
+              style={{ 
+                background: "#1a1a1a",
+                border: "3px solid",
+                borderImage: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 50%, #a8a8a8 100%) 1"
+              }}
             >
               <div className="w-full h-full flex items-center justify-center">
                 <p className="text-white/30 text-xs text-center px-2">Studio Photo</p>
@@ -27,20 +35,18 @@ export default function TagUs({ onBookNow }: TagUsProps) {
           </div>
           
           <div className="flex-1 text-center md:text-left">
-            <p className="text-sm tracking-wider mb-2"
-               style={{ color: "#b8967a" }}>
+            <p className="text-sm tracking-wider mb-2 text-white/80">
               THANK YOU FOR BOOKING WITH ME
             </p>
-            <h2 className="font-serif text-2xl md:text-3xl tracking-wide mb-2"
-                style={{ color: "#b8967a" }}>
+            <h2 className="font-serif text-2xl md:text-3xl tracking-wide mb-2 text-white"
+                style={{ textShadow: "0 2px 8px rgba(0,0,0,0.2)" }}>
               TAG US TO BE FEATURED
             </h2>
-            <p className="italic text-2xl md:text-3xl mb-4"
-               style={{ color: "#c9a87a", fontFamily: "'Georgia', 'Times New Roman', cursive" }}>
+            <p className="italic text-2xl md:text-3xl mb-4 text-white"
+               style={{ fontFamily: "'Georgia', 'Times New Roman', cursive", textShadow: "0 1px 4px rgba(0,0,0,0.2)" }}>
               we love your selfies!
             </p>
-            <p className="text-sm tracking-wider mb-6"
-               style={{ color: "#8a7a6a" }}>
+            <p className="text-sm tracking-wider mb-6 text-white/80">
               PLEASE CHOOSE A SERVICE BELOW
             </p>
             
@@ -48,8 +54,9 @@ export default function TagUs({ onBookNow }: TagUsProps) {
               onClick={onBookNow}
               className="px-8 py-3 text-sm tracking-wider font-medium transition-transform hover:scale-[1.02]"
               style={{
-                background: "#b8967a",
-                color: "#fff"
+                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                color: "#d4a5c4",
+                boxShadow: "0 4px 15px rgba(192, 192, 192, 0.4)"
               }}
               data-testid="button-select-service"
             >
