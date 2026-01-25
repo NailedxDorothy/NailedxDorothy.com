@@ -8,20 +8,31 @@ interface TagUsProps {
 function PhoneMockup({ image, alt, rotate, style }: { image: string; alt: string; rotate: string; style?: React.CSSProperties }) {
   return (
     <div 
-      className={`w-32 h-64 rounded-[3rem] overflow-hidden shadow-2xl transform ${rotate}`}
+      className={`w-32 h-64 overflow-hidden shadow-2xl transform ${rotate}`}
       style={{ 
-        background: "linear-gradient(145deg, #2a2a2a 0%, #1a1a1a 50%, #0a0a0a 100%)",
-        padding: "4px",
+        background: "linear-gradient(145deg, #3a3a3a 0%, #1a1a1a 50%, #0a0a0a 100%)",
+        padding: "3px",
+        borderRadius: "28px",
         boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1)"
       }}
     >
       <div 
-        className="w-full h-full rounded-[2.75rem] overflow-hidden relative"
-        style={{ background: "#000" }}
+        className="w-full h-full overflow-hidden relative"
+        style={{ 
+          background: "#000",
+          borderRadius: "25px"
+        }}
       >
-        <div className="absolute top-2 left-1/2 transform -translate-x-1/2 z-20 w-20 h-6 bg-black rounded-full flex items-center justify-center">
-          <div className="w-3 h-3 rounded-full bg-[#1a1a1a] mr-2" />
-          <div className="w-2 h-2 rounded-full bg-[#2a2a2a]" />
+        <div 
+          className="absolute top-2 left-1/2 transform -translate-x-1/2 z-20 flex items-center justify-center gap-2"
+          style={{
+            width: "80px",
+            height: "24px",
+            background: "#000",
+            borderRadius: "12px"
+          }}
+        >
+          <div className="w-2 h-2 rounded-full" style={{ background: "#1a1a1a" }} />
         </div>
         
         <img 
@@ -31,8 +42,21 @@ function PhoneMockup({ image, alt, rotate, style }: { image: string; alt: string
           style={style}
         />
         
-        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-white/30 rounded-full" />
+        <div className="absolute bottom-2 left-1/2 transform -translate-x-1/2 w-20 h-1 bg-white/40 rounded-full" />
       </div>
+      
+      <div 
+        className="absolute right-0 top-24 w-[3px] h-8"
+        style={{ background: "linear-gradient(180deg, #4a4a4a, #2a2a2a)" }}
+      />
+      <div 
+        className="absolute left-0 top-16 w-[3px] h-6"
+        style={{ background: "linear-gradient(180deg, #4a4a4a, #2a2a2a)" }}
+      />
+      <div 
+        className="absolute left-0 top-28 w-[3px] h-10"
+        style={{ background: "linear-gradient(180deg, #4a4a4a, #2a2a2a)" }}
+      />
     </div>
   );
 }
