@@ -25,24 +25,12 @@ export default function Hero({ onBookNow }: HeroProps) {
             </p>
           </div>
           
-          <div className="relative flex-shrink-0 h-72 w-64 md:w-80">
+          <div className="flex-shrink-0 flex items-center">
             <div 
-              className="absolute top-0 right-0 w-36 h-48 md:w-40 md:h-52 overflow-hidden transform rotate-12 shadow-lg z-10"
+              className="w-32 h-44 md:w-36 md:h-48 overflow-hidden transform -rotate-6 shadow-lg"
               style={{
-                border: "6px solid #c9b99a"
-              }}
-            >
-              <img 
-                src={dorothyHeroPhoto} 
-                alt="Dorothy at work"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: "center 15%" }}
-              />
-            </div>
-            <div 
-              className="absolute bottom-0 left-0 w-36 h-48 md:w-40 md:h-52 overflow-hidden transform -rotate-12 shadow-lg"
-              style={{
-                border: "6px solid #c9b99a"
+                border: "6px solid #c9b99a",
+                marginRight: "-8px"
               }}
             >
               <img 
@@ -50,6 +38,20 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics"
                 className="w-full h-full object-cover"
                 style={{ objectPosition: "center 20%" }}
+              />
+            </div>
+            <div 
+              className="w-32 h-44 md:w-36 md:h-48 overflow-hidden transform rotate-6 shadow-lg"
+              style={{
+                border: "6px solid #c9b99a",
+                marginLeft: "-8px"
+              }}
+            >
+              <img 
+                src={dorothyHeroPhoto} 
+                alt="Dorothy at work"
+                className="w-full h-full object-cover"
+                style={{ objectPosition: "center 15%" }}
               />
             </div>
           </div>
