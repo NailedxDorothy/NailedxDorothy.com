@@ -12,7 +12,7 @@ function PhoneMockup({ image, alt, rotate, style }: { image: string; alt: string
       style={{ 
         background: "linear-gradient(145deg, #3a3a3a 0%, #1a1a1a 50%, #0a0a0a 100%)",
         padding: "3px",
-        borderRadius: "28px",
+        borderRadius: "18px",
         boxShadow: "0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.1)"
       }}
     >
@@ -20,7 +20,7 @@ function PhoneMockup({ image, alt, rotate, style }: { image: string; alt: string
         className="w-full h-full overflow-hidden relative"
         style={{ 
           background: "#000",
-          borderRadius: "25px"
+          borderRadius: "15px"
         }}
       >
         <div 
@@ -79,7 +79,7 @@ export default function TagUs({ onBookNow }: TagUsProps) {
                 image={studioPhoto} 
                 alt="Studio work" 
                 rotate="rotate-6"
-                style={{ objectPosition: "center 20%" }}
+                style={{ objectPosition: "center 10%" }}
               />
             </div>
           </div>
