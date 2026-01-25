@@ -8,55 +8,59 @@ interface ContactProps {
 export default function Contact({ onBookNow }: ContactProps) {
   return (
     <section 
-      className="py-16 px-6 relative"
-      style={{
-        background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)"
-      }}
+      className="py-16 px-6"
+      style={{ background: "#fdf8f9" }}
     >
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        <h2 className="font-serif text-4xl md:text-5xl font-bold mb-3 text-white">
+      <div className="max-w-4xl mx-auto text-center">
+        <h2 className="font-serif text-3xl md:text-4xl tracking-wide mb-8"
+            style={{ color: "#b8967a" }}>
           CONTACT
         </h2>
-        <div 
-          className="w-32 md:w-48 h-[2px] mx-auto mb-12"
-          style={{
-            background: "linear-gradient(90deg, transparent 0%, #a8a8a8 10%, #e8e8e8 25%, #ffffff 50%, #e8e8e8 75%, #a8a8a8 90%, transparent 100%)",
-            boxShadow: "0 0 8px rgba(255,255,255,0.5)"
-          }}
-        />
         
-        <div className="flex justify-center gap-12 mb-10">
-          <div className="flex flex-col items-center gap-2">
-            <Phone className="w-5 h-5 text-white" />
-            <span className="text-white text-sm">786-580-0250</span>
-          </div>
-          <div className="flex flex-col items-center gap-2">
-            <SiInstagram className="w-5 h-5 text-white" />
-            <span className="text-white text-sm">@NailedxDorothy</span>
-          </div>
+        <div className="flex justify-center gap-12 mb-8">
+          <a href="tel:786-580-0250" className="flex flex-col items-center gap-2 hover:opacity-80 transition-opacity">
+            <div 
+              className="w-12 h-12 rounded-full flex items-center justify-center"
+              style={{
+                background: "linear-gradient(180deg, #faf7f5 0%, #f0ebe7 100%)",
+                border: "2px solid #d4c4b4"
+              }}
+            >
+              <Phone className="w-5 h-5" style={{ color: "#b8967a" }} />
+            </div>
+            <span className="text-sm" style={{ color: "#8a7a6a" }}>786-580-0250</span>
+          </a>
+          <a href="https://instagram.com/NailedxDorothy" target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-2 hover:opacity-80 transition-opacity">
+            <div 
+              className="w-12 h-12 rounded-full flex items-center justify-center"
+              style={{
+                background: "linear-gradient(180deg, #faf7f5 0%, #f0ebe7 100%)",
+                border: "2px solid #d4c4b4"
+              }}
+            >
+              <SiInstagram className="w-5 h-5" style={{ color: "#b8967a" }} />
+            </div>
+            <span className="text-sm" style={{ color: "#8a7a6a" }}>@NailedxDorothy</span>
+          </a>
         </div>
         
-        <div className="flex items-center justify-center gap-2 mb-10 text-white text-sm">
+        <div className="flex items-center justify-center gap-2 mb-8"
+             style={{ color: "#8a7a6a" }}>
           <MapPin className="w-4 h-4" />
-          <span>Miami, Florida</span>
+          <span className="text-sm">Miami, Florida</span>
         </div>
         
-        <div 
-          className="inline-block rounded-full cursor-pointer transform hover:scale-[1.02] transition-transform duration-300"
+        <button
           onClick={onBookNow}
+          className="px-10 py-3 text-sm tracking-wider font-medium transition-transform hover:scale-[1.02]"
           style={{
-            background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
-            boxShadow: "0 4px 20px rgba(192, 192, 192, 0.5), inset 0 1px 0 rgba(255,255,255,0.9)"
+            background: "#b8967a",
+            color: "#fff"
           }}
           data-testid="button-reserve-appointment"
         >
-          <div className="py-3 px-10">
-            <p className="font-serif text-xs md:text-sm tracking-[0.2em] uppercase font-semibold"
-               style={{ color: "#d4a5c4" }}>
-              Reserve Your Appointment
-            </p>
-          </div>
-        </div>
+          RESERVE YOUR APPOINTMENT
+        </button>
       </div>
     </section>
   );

@@ -12,47 +12,52 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="absolute top-0 left-0 right-0 z-50">
+    <header className="sticky top-0 z-50" style={{ background: "#fdf8f9" }}>
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-2">
+            <span className="font-serif text-lg tracking-wider" style={{ color: "#b8967a" }}>
+              NailedxDorothy
+            </span>
           </div>
           
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#about" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-widest" data-testid="link-about">
+            <a href="#about" className="text-xs uppercase tracking-widest transition-colors hover:opacity-70" style={{ color: "#8a7a6a" }} data-testid="link-about">
               About
             </a>
-            <a href="#contact" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-widest" data-testid="link-contact">
+            <a href="#contact" className="text-xs uppercase tracking-widest transition-colors hover:opacity-70" style={{ color: "#8a7a6a" }} data-testid="link-contact">
               Contact
             </a>
-            <a href="#booking" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-widest" data-testid="link-booking">
+            <button onClick={onBookNow} className="text-xs uppercase tracking-widest transition-colors hover:opacity-70" style={{ color: "#8a7a6a" }} data-testid="link-booking">
               Book
-            </a>
+            </button>
           </nav>
 
           <div className="hidden md:flex items-center gap-3">
             {isAdmin && (
-              <Button variant="outline" size="sm" onClick={onAdminClick} data-testid="button-admin">
+              <Button variant="outline" size="sm" onClick={onAdminClick} data-testid="button-admin"
+                      style={{ borderColor: "#d4c4b4", color: "#8a7a6a" }}>
                 Admin
               </Button>
             )}
-            <Button 
-              size="sm" 
+            <button 
               onClick={onBookNow} 
               data-testid="button-book-now"
+              className="px-6 py-2 text-xs tracking-wider font-medium transition-transform hover:scale-[1.02]"
               style={{
-                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                background: "#b8967a",
+                color: "#fff"
               }}
-              className="text-gray-800 font-semibold"
             >
-              Book Now
-            </Button>
+              BOOK NOW
+            </button>
           </div>
 
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden text-white hover:text-white/70"
+            className="md:hidden"
+            style={{ color: "#8a7a6a" }}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             data-testid="button-mobile-menu"
           >
@@ -61,24 +66,29 @@ export default function Header({ onBookNow, onAdminClick, isAdmin = false }: Hea
         </div>
 
         {mobileMenuOpen && (
-          <div className="md:hidden pt-4 pb-2 space-y-3 bg-white/95 backdrop-blur rounded-lg mt-2 p-4 shadow-lg">
-            <a href="#about" className="block py-2 text-gray-600 hover:text-gray-800 text-sm" data-testid="link-about-mobile">
+          <div className="md:hidden pt-4 pb-2 space-y-3 mt-2 p-4" style={{ background: "#fdfcfb", border: "1px solid #d4c4b4" }}>
+            <a href="#about" className="block py-2 text-sm" style={{ color: "#8a7a6a" }} data-testid="link-about-mobile">
               About
             </a>
-            <a href="#contact" className="block py-2 text-gray-600 hover:text-gray-800 text-sm" data-testid="link-contact-mobile">
+            <a href="#contact" className="block py-2 text-sm" style={{ color: "#8a7a6a" }} data-testid="link-contact-mobile">
               Contact
             </a>
-            <a href="#booking" className="block py-2 text-gray-600 hover:text-gray-800 text-sm" data-testid="link-booking-mobile">
+            <button onClick={onBookNow} className="block py-2 text-sm w-full text-left" style={{ color: "#8a7a6a" }} data-testid="link-booking-mobile">
               Book
-            </a>
+            </button>
             {isAdmin && (
-              <Button variant="outline" className="w-full" onClick={onAdminClick} data-testid="button-admin-mobile">
+              <Button variant="outline" className="w-full" onClick={onAdminClick} style={{ borderColor: "#d4c4b4", color: "#8a7a6a" }} data-testid="button-admin-mobile">
                 Admin Dashboard
               </Button>
             )}
-            <Button className="w-full mt-2 bg-gray-800 hover:bg-gray-700" onClick={onBookNow} data-testid="button-book-now-mobile">
-              Book Now
-            </Button>
+            <button 
+              className="w-full mt-2 py-2 text-sm tracking-wider"
+              onClick={onBookNow} 
+              data-testid="button-book-now-mobile"
+              style={{ background: "#b8967a", color: "#fff" }}
+            >
+              BOOK NOW
+            </button>
           </div>
         )}
       </div>

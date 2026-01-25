@@ -1,57 +1,47 @@
-import { SiInstagram, SiTiktok } from "react-icons/si";
+import { SiInstagram } from "react-icons/si";
 
 export default function Footer() {
   return (
     <footer 
       className="py-10 px-6"
-      style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}
+      style={{ background: "#f5f0ec", borderTop: "1px solid #d4c4b4" }}
     >
       <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center gap-4">
-          <p className="text-xs text-white/80">MON-FRI 9AM-9PM | 123-456-7890</p>
+          <p className="text-xs" style={{ color: "#8a7a6a" }}>MON-FRI 9AM-9PM | 786-580-0250</p>
           
           <div className="text-center">
-            <span className="font-serif text-xl tracking-wider"
-                  style={{
-                    background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 20%, #ffffff 40%, #d0d0d0 60%, #ffffff 80%, #c0c0c0 100%)",
-                    WebkitBackgroundClip: "text",
-                    WebkitTextFillColor: "transparent",
-                    backgroundClip: "text"
-                  }}>
+            <span className="font-serif text-xl tracking-wider" style={{ color: "#b8967a" }}>
               NailedxDorothy
             </span>
           </div>
           
           <nav className="flex flex-wrap justify-center gap-6">
-            <a href="#about" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-wider">
+            <a href="#about" className="text-xs uppercase tracking-wider transition-opacity hover:opacity-70" style={{ color: "#8a7a6a" }}>
               About
             </a>
-            <a href="#contact" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-wider">
+            <a href="#contact" className="text-xs uppercase tracking-wider transition-opacity hover:opacity-70" style={{ color: "#8a7a6a" }}>
               Contact
             </a>
-            <a href="#booking" className="text-white hover:text-white/70 transition-colors text-xs uppercase tracking-wider">
+            <a href="#booking" className="text-xs uppercase tracking-wider transition-opacity hover:opacity-70" style={{ color: "#8a7a6a" }}>
               Book
             </a>
           </nav>
 
           <div className="flex items-center gap-6">
             <a 
-              href="#" 
-              className="text-white hover:text-white/70 transition-colors"
+              href="https://instagram.com/NailedxDorothy" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-opacity hover:opacity-70"
               aria-label="Instagram"
+              style={{ color: "#b8967a" }}
             >
-              <SiInstagram className="w-4 h-4" />
-            </a>
-            <a 
-              href="#" 
-              className="text-white hover:text-white/70 transition-colors"
-              aria-label="TikTok"
-            >
-              <SiTiktok className="w-4 h-4" />
+              <SiInstagram className="w-5 h-5" />
             </a>
           </div>
 
-          <p className="text-xs text-white/80">
+          <p className="text-xs" style={{ color: "#8a7a6a" }}>
             {new Date().getFullYear()} NailedxDorothy. All rights reserved.
           </p>
         </div>

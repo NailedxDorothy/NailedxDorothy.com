@@ -3,9 +3,12 @@ import { useQuery, useMutation } from "@tanstack/react-query";
 import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import MeetDorothy from "@/components/MeetDorothy";
-import Contact from "@/components/Contact";
 import Policies from "@/components/Policies";
+import MeetDorothy from "@/components/MeetDorothy";
+import PrepareAppointment from "@/components/PrepareAppointment";
+import NailArtLevels from "@/components/NailArtLevels";
+import TagUs from "@/components/TagUs";
+import Contact from "@/components/Contact";
 import AdminDashboard from "@/components/AdminDashboard";
 import Footer from "@/components/Footer";
 import { queryClient, apiRequest } from "@/lib/queryClient";
@@ -94,17 +97,20 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen" style={{ background: "#fdf8f9" }}>
       <Header 
         onBookNow={goToBooking} 
         onAdminClick={() => setShowAdmin(true)}
         isAdmin={true}
       />
       <Hero onBookNow={goToBooking} />
+      <Policies />
       <section id="about">
         <MeetDorothy />
       </section>
-      <Policies />
+      <PrepareAppointment />
+      <NailArtLevels />
+      <TagUs onBookNow={goToBooking} />
       <section id="contact">
         <Contact onBookNow={goToBooking} />
       </section>
