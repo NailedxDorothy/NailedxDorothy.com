@@ -1,4 +1,4 @@
-import studioPhoto from "@assets/IMG_2535_1769306325923.jpeg";
+import studioPhoto from "@assets/IMG_2535_1769307602384.jpeg";
 import clientPhoto from "@assets/IMG_2536_1769306325923.jpeg";
 
 interface TagUsProps {
@@ -79,7 +79,7 @@ export default function TagUs({ onBookNow }: TagUsProps) {
                 image={studioPhoto} 
                 alt="Studio work" 
                 rotate="rotate-6"
-                style={{ objectPosition: "center 0%", objectFit: "cover", transform: "scale(0.85)", transformOrigin: "center top" }}
+                style={{ objectPosition: "center center" }}
               />
             </div>
           </div>
