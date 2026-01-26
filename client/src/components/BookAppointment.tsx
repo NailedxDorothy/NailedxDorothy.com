@@ -1,12 +1,11 @@
-import { useLocation } from "wouter";
 import luminaryImg from "@assets/IMG_1802_1767602841881.png";
 import pedicureImg from "@assets/IMG_4477_1767602841882.jpeg";
 
-export default function BookAppointment() {
-  const [, setLocation] = useLocation();
+const ACUITY_URL = "https://NailedxDorothy.as.me/";
 
-  const goToBooking = () => {
-    setLocation('/booking');
+export default function BookAppointment() {
+  const goToAcuity = () => {
+    window.open(ACUITY_URL, '_blank');
   };
 
   return (
@@ -31,7 +30,7 @@ export default function BookAppointment() {
         <div className="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
           <div 
             className="cursor-pointer transform hover:scale-[1.02] transition-transform"
-            onClick={goToBooking}
+            onClick={goToAcuity}
             data-testid="button-manicure-category"
           >
             <div 
@@ -65,7 +64,7 @@ export default function BookAppointment() {
           
           <div 
             className="cursor-pointer transform hover:scale-[1.02] transition-transform"
-            onClick={goToBooking}
+            onClick={goToAcuity}
             data-testid="button-pedicure-category"
           >
             <div 

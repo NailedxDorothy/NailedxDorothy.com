@@ -68,7 +68,7 @@ export default function Home() {
   };
 
   const goToBooking = () => {
-    setLocation('/booking');
+    window.open('https://NailedxDorothy.as.me/', '_blank');
   };
 
   if (showAdmin) {
