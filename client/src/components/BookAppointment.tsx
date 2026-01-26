@@ -28,7 +28,7 @@ export default function BookAppointment() {
           Select a category to get started
         </p>
         
-        <div className="grid grid-cols-2 gap-6 max-w-xl mx-auto">
+        <div className="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
           <div 
             className="cursor-pointer transform hover:scale-[1.02] transition-transform"
             onClick={goToBooking}
