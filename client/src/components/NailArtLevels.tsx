@@ -2,25 +2,28 @@ import luminaryImg from "@assets/IMG_1802_1767602841881.png";
 import apresImg from "@assets/IMG_1804_1767602841881.png";
 import acrylicImg from "@assets/IMG_1803_1767602841881.png";
 import pedicureImg from "@assets/IMG_4477_1767602841882.jpeg";
+import tier1Img1 from "@assets/IMG_2598_1769494703614.jpeg";
+import tier1Img2 from "@assets/IMG_2599_1769494703614.jpeg";
+import tier1Img3 from "@assets/IMG_2600_1769494703614.jpeg";
 
 const levels = [
   {
-    level: 1,
+    title: "TIER 1- CLASSIC BADDIE",
     description: "Simple designs - French tips, solid colors, minimal art",
-    images: [luminaryImg, apresImg, acrylicImg]
+    images: [tier1Img1, tier1Img2, tier1Img3]
   },
   {
-    level: 2,
+    title: "TIER 2- STUNNING BADDIE",
     description: "Medium complexity - Ombre, marble, basic nail art",
     images: [apresImg, acrylicImg, pedicureImg]
   },
   {
-    level: 3,
+    title: "TIER 3- PROMINENT BADDIE",
     description: "Detailed designs - Hand-painted art, chrome, 3D elements",
     images: [acrylicImg, luminaryImg, apresImg]
   },
   {
-    level: 4,
+    title: "TIER 4- ELITE BADDIE",
     description: "Complex art - Intricate designs, multiple techniques",
     images: [pedicureImg, luminaryImg, acrylicImg]
   }
@@ -43,9 +46,9 @@ export default function NailArtLevels() {
               <div style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
                 <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4"
                      style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
-                  <h3 className="font-serif text-lg tracking-wider text-white"
+                  <h3 className="font-serif text-lg tracking-wider text-white text-center whitespace-nowrap"
                       style={{ textShadow: "0 1px 4px rgba(0,0,0,0.2)" }}>
-                    NAIL ART LEVEL {level.level}
+                    {level.title}
                   </h3>
                   <div 
                     className="w-full h-[1px] mt-1"
@@ -68,9 +71,9 @@ export default function NailArtLevels() {
                       >
                         <img 
                           src={img} 
-                          alt={`Nail art level ${level.level} example ${imgIndex + 1}`}
+                          alt={`${level.title} example ${imgIndex + 1}`}
                           className="w-full h-full object-cover"
-                          data-testid={`img-nail-level-${level.level}-${imgIndex}`}
+                          data-testid={`img-nail-tier-${index + 1}-${imgIndex}`}
                         />
                       </div>
                     ))}
