@@ -9,12 +9,10 @@ const policies = [
     ]
   },
   {
-    icon: CreditCard,
-    title: "PAYMENTS",
+    icon: Clock,
+    title: "LATE ARRIVALS",
     lines: [
-      "A $20 Deposit is required for every appointment Zelle/Apple Cash: 786-580-0250",
-      "Please upload a screenshot of your deposit confirmation on the final booking page to secure your appointment. Appointments without proof of deposit will not be accepted.",
-      "Remaining balance can be paid through cash/ zelle/ Apple Cash"
+      "After 10 minutes depending on the schedule I would only be able to do 1 service if booked (mani + pedi) or both without designs"
     ]
   },
   {
@@ -28,10 +26,12 @@ const policies = [
     ]
   },
   {
-    icon: Clock,
-    title: "LATE ARRIVALS",
+    icon: CreditCard,
+    title: "PAYMENTS",
     lines: [
-      "After 10 minutes depending on the schedule I would only be able to do 1 service if booked (mani + pedi) or both without designs"
+      "A $20 Deposit is required for every appointment Zelle/Apple Cash: 786-580-0250",
+      "Please upload a screenshot of your deposit confirmation on the final booking page to secure your appointment. Appointments without proof of deposit will not be accepted.",
+      "Remaining balance can be paid through cash/ zelle/ Apple Cash"
     ]
   }
 ];
