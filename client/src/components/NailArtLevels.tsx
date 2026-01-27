@@ -8,6 +8,9 @@ import tier1Img3 from "@assets/IMG_2600_1769494703614.jpeg";
 import tier2Img1 from "@assets/IMG_2601_1769494887157.jpeg";
 import tier2Img2 from "@assets/IMG_2602_1769494887157.jpeg";
 import tier2Img3 from "@assets/IMG_2603_1769494887157.jpeg";
+import tier3Img1 from "@assets/IMG_2604_1769494981792.jpeg";
+import tier3Img2 from "@assets/IMG_2605_1769494981793.jpeg";
+import tier3Img3 from "@assets/IMG_2606_1769494981793.jpeg";
 
 const levels = [
   {
@@ -23,7 +26,7 @@ const levels = [
   {
     title: "TIER 3- PROMINENT BADDIE",
     description: "Detailed designs - Hand-painted art, chrome, 3D elements",
-    images: [acrylicImg, luminaryImg, apresImg]
+    images: [tier3Img1, tier3Img2, tier3Img3]
   },
   {
     title: "TIER 4- ELITE BADDIE",
