@@ -54,7 +54,7 @@ export default function Hero({ onBookNow }: HeroProps) {
               style={{
                 background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
                 padding: "8px",
-                borderRadius: "0 0 140px 140px / 0 0 100px 100px"
+                borderRadius: "140px 140px 0 0 / 100px 100px 0 0"
               }}
             >
               <img 
@@ -63,7 +63,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 className="w-full h-full object-cover"
                 style={{ 
                   objectPosition: "center 15%",
-                  borderRadius: "0 0 136px 136px / 0 0 96px 96px"
+                  borderRadius: "136px 136px 0 0 / 96px 96px 0 0"
                 }}
               />
             </div>
