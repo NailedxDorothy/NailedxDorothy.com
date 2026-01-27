@@ -5,7 +5,6 @@ import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Policies from "@/components/Policies";
 import MeetDorothy from "@/components/MeetDorothy";
-import PrepareAppointment from "@/components/PrepareAppointment";
 import NailArtLevels from "@/components/NailArtLevels";
 import TagUs from "@/components/TagUs";
 import BookAppointment from "@/components/BookAppointment";
@@ -109,7 +108,6 @@ export default function Home() {
       <section id="about">
         <MeetDorothy />
       </section>
-      <PrepareAppointment />
       <NailArtLevels />
       <TagUs onBookNow={goToBooking} />
       <BookAppointment />
