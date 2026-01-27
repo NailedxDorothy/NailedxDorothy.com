@@ -50,7 +50,7 @@ export default function Hero({ onBookNow }: HeroProps) {
           
           <div className="flex-shrink-0 md:mr-8">
             <div 
-              className="w-64 h-80 md:w-72 md:h-96 overflow-hidden shadow-2xl"
+              className="w-64 h-72 md:w-72 md:h-80 overflow-hidden shadow-2xl"
               style={{
                 background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
                 padding: "8px",
@@ -62,7 +62,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics"
                 className="w-full h-full object-cover"
                 style={{ 
-                  objectPosition: "center top",
+                  objectPosition: "center 0%",
                   borderRadius: "136px 136px 0 0 / 96px 96px 0 0"
                 }}
               />
