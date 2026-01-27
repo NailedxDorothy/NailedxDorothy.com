@@ -1,11 +1,11 @@
-import dorothyProfile from "@assets/IMG_1807_1767600860811.jpeg";
+import nailArtBackground from "@assets/IMG_7342_1769494454960.jpeg";
 
 export default function MeetDorothy() {
   return (
     <section className="py-16 px-6 relative overflow-hidden" style={{ background: "linear-gradient(180deg, #f8c8d8 0%, #f0b8c8 100%)" }}>
       <div className="absolute left-0 top-0 w-1/3 h-full opacity-20 pointer-events-none">
         <img 
-          src={dorothyProfile} 
+          src={nailArtBackground} 
           alt=""
           className="w-full h-full object-cover"
           style={{ transform: "scaleX(-1)" }}
@@ -17,7 +17,7 @@ export default function MeetDorothy() {
       </div>
       <div className="absolute right-0 top-0 w-1/3 h-full opacity-20 pointer-events-none">
         <img 
-          src={dorothyProfile} 
+          src={nailArtBackground} 
           alt=""
           className="w-full h-full object-cover"
         />
@@ -44,8 +44,11 @@ export default function MeetDorothy() {
           }}
         />
         
+        <p className="text-sm md:text-base leading-relaxed italic max-w-2xl mx-auto text-white/90 mb-4">
+          Hi babe! I'm Dorothy Marchics, a licensed nail technician with 2 years of professional experience in the nail industry. I specialize in Gel-X, acrylic, hard gel, luxury pedicures, and detailed nail designs, delivering elevated services with precision and care.
+        </p>
         <p className="text-sm md:text-base leading-relaxed italic max-w-2xl mx-auto text-white/90">
-          I'm Dorothy Marchics, a Miami-based nail artist with years of experience in the nail industry. My expertise lies in Luminary, Apres, and Acrylic applications alongside intricate hand-drawn nail designs. I'm passionate about creating beautiful, long-lasting nails that express your unique style.
+          My focus is on creating refined, long lasting sets while ensuring each client experiences comfort, confidence, and exceptional quality. Every appointment is approached with attention to detail and a commitment to luxury results.
         </p>
       </div>
     </section>
