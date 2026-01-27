@@ -79,7 +79,7 @@ export default function TagUs({ onBookNow }: TagUsProps) {
                 image={rightPhonePhoto} 
                 alt="Pedicure" 
                 rotate="rotate-6"
-                style={{ objectPosition: "center center" }}
+                style={{ objectPosition: "left top" }}
               />
             </div>
           </div>
