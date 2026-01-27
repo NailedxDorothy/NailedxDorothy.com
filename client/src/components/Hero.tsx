@@ -1,5 +1,4 @@
-import dorothyHeroPhoto from "@assets/IMG_1808_1767604676453.jpeg";
-import dorothyProfile from "@assets/IMG_1807_1767600860811.jpeg";
+import dorothyPhoto from "@assets/IMG_2612_1769495564000.jpeg";
 
 interface HeroProps {
   onBookNow?: () => void;
@@ -24,35 +23,19 @@ export default function Hero({ onBookNow }: HeroProps) {
             </p>
           </div>
           
-          <div className="flex-shrink-0 flex items-center">
+          <div className="flex-shrink-0">
             <div 
-              className="w-32 h-44 md:w-36 md:h-48 overflow-hidden transform -rotate-6 shadow-lg"
+              className="w-48 h-64 md:w-56 md:h-72 overflow-hidden shadow-lg"
               style={{
                 background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
-                padding: "6px",
-                marginRight: "-8px"
+                padding: "6px"
               }}
             >
               <img 
-                src={dorothyProfile} 
+                src={dorothyPhoto} 
                 alt="Dorothy Marchics"
                 className="w-full h-full object-cover"
                 style={{ objectPosition: "center 20%" }}
-              />
-            </div>
-            <div 
-              className="w-32 h-44 md:w-36 md:h-48 overflow-hidden transform rotate-6 shadow-lg"
-              style={{
-                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
-                padding: "6px",
-                marginLeft: "-8px"
-              }}
-            >
-              <img 
-                src={dorothyHeroPhoto} 
-                alt="Dorothy at work"
-                className="w-full h-full object-cover"
-                style={{ objectPosition: "center 15%" }}
               />
             </div>
           </div>
