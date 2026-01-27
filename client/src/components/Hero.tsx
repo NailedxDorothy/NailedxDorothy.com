@@ -62,7 +62,7 @@ export default function Hero({ onBookNow }: HeroProps) {
                 alt="Dorothy Marchics"
                 className="w-full h-full object-cover"
                 style={{ 
-                  objectPosition: "center 15%",
+                  objectPosition: "center 35%",
                   borderRadius: "136px 136px 0 0 / 96px 96px 0 0"
                 }}
               />
