@@ -1,5 +1,5 @@
-import studioPhoto from "@assets/IMG_2535_1769307602384.jpeg";
-import clientPhoto from "@assets/IMG_2536_1769306325923.jpeg";
+import leftPhonePhoto from "@assets/IMG_2610_1769495160758.jpeg";
+import rightPhonePhoto from "@assets/IMG_2611_1769495160758.jpeg";
 
 interface TagUsProps {
   onBookNow?: () => void;
@@ -69,15 +69,15 @@ export default function TagUs({ onBookNow }: TagUsProps) {
           <div className="flex-shrink-0 relative h-72 w-64">
             <div className="absolute left-0 bottom-0">
               <PhoneMockup 
-                image={clientPhoto} 
-                alt="Client selfie" 
+                image={leftPhonePhoto} 
+                alt="Nail art manicure" 
                 rotate="-rotate-6"
               />
             </div>
             <div className="absolute right-0 top-0">
               <PhoneMockup 
-                image={studioPhoto} 
-                alt="Studio work" 
+                image={rightPhonePhoto} 
+                alt="Pedicure" 
                 rotate="rotate-6"
                 style={{ objectPosition: "center center" }}
               />
