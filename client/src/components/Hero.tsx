@@ -60,9 +60,10 @@ export default function Hero({ onBookNow }: HeroProps) {
               <img 
                 src={dorothyPhoto} 
                 alt="Dorothy Marchics"
-                className="w-full h-full object-cover"
+                className="w-full object-cover"
                 style={{ 
-                  objectPosition: "center 0%",
+                  height: "130%",
+                  objectPosition: "center top",
                   borderRadius: "136px 136px 0 0 / 96px 96px 0 0"
                 }}
               />
