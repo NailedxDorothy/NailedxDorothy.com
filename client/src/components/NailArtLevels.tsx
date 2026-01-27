@@ -5,6 +5,9 @@ import pedicureImg from "@assets/IMG_4477_1767602841882.jpeg";
 import tier1Img1 from "@assets/IMG_2598_1769494703614.jpeg";
 import tier1Img2 from "@assets/IMG_2599_1769494703614.jpeg";
 import tier1Img3 from "@assets/IMG_2600_1769494703614.jpeg";
+import tier2Img1 from "@assets/IMG_2601_1769494887157.jpeg";
+import tier2Img2 from "@assets/IMG_2602_1769494887157.jpeg";
+import tier2Img3 from "@assets/IMG_2603_1769494887157.jpeg";
 
 const levels = [
   {
@@ -15,7 +18,7 @@ const levels = [
   {
     title: "TIER 2- STUNNING BADDIE",
     description: "Medium complexity - Ombre, marble, basic nail art",
-    images: [apresImg, acrylicImg, pedicureImg]
+    images: [tier2Img1, tier2Img2, tier2Img3]
   },
   {
     title: "TIER 3- PROMINENT BADDIE",
