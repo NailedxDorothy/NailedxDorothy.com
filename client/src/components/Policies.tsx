@@ -5,33 +5,33 @@ const policies = [
     icon: X,
     title: "CANCELLATION",
     lines: [
-      "Cancellations/No-shows less than 24 hours prior to appointment will result in losing your deposit.",
-      "No show = will automatically be charged 100% for the full service."
+      "A 24 hour notice is required in order to reschedule with the same deposit."
     ]
   },
   {
     icon: CreditCard,
     title: "PAYMENTS",
     lines: [
-      "All deposits for appointments are non-refundable.",
-      "You can only reschedule with the same deposit once.",
-      "We accept Cash, Card, or Zelle."
+      "A $20 Deposit is required for every appointment Zelle/Apple Cash: 786-580-0250",
+      "Please upload a screenshot of your deposit confirmation on the final booking page to secure your appointment. Appointments without proof of deposit will not be accepted.",
+      "Remaining balance can be paid through cash/ zelle/ Apple Cash"
     ]
   },
   {
     icon: Calendar,
     title: "APPOINTMENTS",
     lines: [
-      "I open the booking link at the end of the month, then close it once it's fully booked.",
-      "Don't forget to book your nail art level and soak off as an add on."
+      "Bookings are opened 2 weeks at a time.",
+      "Please be sure to include the desired tier level add on so I can ensure I am able to provide the requested service. Also foreign soak off add on if needed. (I do not work on foreign nails)",
+      "Home based, 2 minutes from Zoo Miami",
+      "1 guest is allowed with notice"
     ]
   },
   {
     icon: Clock,
     title: "LATE ARRIVALS",
     lines: [
-      "If you are running late, please contact me. We offer a 15 min grace period for late arrivals.",
-      "Late Fee: $30 after 5 mins if I can still take you."
+      "After 10 minutes depending on the schedule I would only be able to do 1 service if booked (mani + pedi) or both without designs"
     ]
   }
 ];
