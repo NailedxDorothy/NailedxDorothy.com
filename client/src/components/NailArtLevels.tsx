@@ -11,6 +11,9 @@ import tier2Img3 from "@assets/IMG_2603_1769494887157.jpeg";
 import tier3Img1 from "@assets/IMG_2604_1769494981792.jpeg";
 import tier3Img2 from "@assets/IMG_2605_1769494981793.jpeg";
 import tier3Img3 from "@assets/IMG_2606_1769494981793.jpeg";
+import tier4Img1 from "@assets/IMG_2607_1769495073980.jpeg";
+import tier4Img2 from "@assets/IMG_2608_1769495073980.jpeg";
+import tier4Img3 from "@assets/IMG_2609_1769495073980.jpeg";
 
 const levels = [
   {
@@ -31,7 +34,7 @@ const levels = [
   {
     title: "TIER 4- ELITE BADDIE",
     description: "Complex art - Intricate designs, multiple techniques",
-    images: [pedicureImg, luminaryImg, acrylicImg]
+    images: [tier4Img1, tier4Img2, tier4Img3]
   }
 ];
 
