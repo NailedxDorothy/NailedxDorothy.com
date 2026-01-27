@@ -1,9 +1,12 @@
-import luminaryImg from "@assets/IMG_1802_1767602841881.png";
-import pedicureImg from "@assets/IMG_4477_1767602841882.jpeg";
+import { useState } from "react";
+import manicureImg from "@assets/IMG_2613_1769495225258.jpeg";
+import pedicureImg from "@assets/IMG_2614_1769495225258.jpeg";
 
 const ACUITY_URL = "https://NailedxDorothy.as.me/";
 
 export default function BookAppointment() {
+  const [addPedicure, setAddPedicure] = useState(false);
+
   const goToAcuity = () => {
     window.open(ACUITY_URL, '_blank');
   };
@@ -24,7 +27,7 @@ export default function BookAppointment() {
         />
         
         <p className="text-center text-white/80 text-sm mb-8">
-          Select a category to get started
+          Book your manicure appointment
         </p>
         
         <div className="grid grid-cols-2 gap-8 max-w-2xl mx-auto">
@@ -43,7 +46,7 @@ export default function BookAppointment() {
             >
               <div className="aspect-square overflow-hidden rounded-md">
                 <img 
-                  src={luminaryImg} 
+                  src={manicureImg} 
                   alt="Manicure"
                   className="w-full h-full object-cover"
                 />
@@ -62,11 +65,7 @@ export default function BookAppointment() {
             </div>
           </div>
           
-          <div 
-            className="cursor-pointer transform hover:scale-[1.02] transition-transform"
-            onClick={goToAcuity}
-            data-testid="button-pedicure-category"
-          >
+          <div>
             <div 
               className="rounded-lg overflow-hidden"
               style={{
@@ -78,20 +77,32 @@ export default function BookAppointment() {
               <div className="aspect-square overflow-hidden rounded-md">
                 <img 
                   src={pedicureImg} 
-                  alt="Pedicure"
+                  alt="Pedicure Add-On"
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
-            <div 
-              className="mt-4 py-2 px-4 text-center"
-              style={{
-                background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
-                boxShadow: "0 2px 8px rgba(192, 192, 192, 0.4)"
-              }}
-            >
-              <p className="font-serif text-lg tracking-wider" style={{ color: "#d4a5c4" }}>
-                PEDICURE
+            <div className="mt-4 flex flex-col items-center gap-2">
+              <label 
+                className="flex items-center gap-3 cursor-pointer py-2 px-4"
+                style={{
+                  background: "linear-gradient(135deg, #a8a8a8 0%, #e8e8e8 15%, #ffffff 30%, #f0f0f0 45%, #d0d0d0 55%, #ffffff 70%, #c0c0c0 85%, #a8a8a8 100%)",
+                  boxShadow: "0 2px 8px rgba(192, 192, 192, 0.4)"
+                }}
+              >
+                <input 
+                  type="checkbox"
+                  checked={addPedicure}
+                  onChange={(e) => setAddPedicure(e.target.checked)}
+                  className="w-5 h-5 accent-pink-400"
+                  data-testid="checkbox-add-pedicure"
+                />
+                <span className="font-serif text-sm tracking-wider" style={{ color: "#d4a5c4" }}>
+                  Add On Pedicure $30
+                </span>
+              </label>
+              <p className="text-white/60 text-xs text-center">
+                Select this add-on in Acuity when booking
               </p>
             </div>
           </div>
